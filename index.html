@@ -525,10 +525,6 @@ figcaption{font-size:13.5px;color:var(--muted);margin-top:10px}
 .case-cover.tr[data-case="demon-lord-baa-baa"] .cc-text{max-width:min(410px,100%);margin-left:auto!important}
 .case-cover.tr[data-case="demon-lord-baa-baa"] .cc-text h1{font-size:clamp(38px,4.2vw,62px)}
 @media (max-width:760px){.case-cover.tr[data-case="demon-lord-baa-baa"] .cc-text{max-width:100%;margin-left:0!important}}
-/* 首页卡片：关键词完整显示 */
-.card3d[href="#demon-lord-baa-baa"] .cfoot{align-items:flex-start}
-.card3d[href="#demon-lord-baa-baa"] .cfoot span{white-space:normal;line-height:1.45}
-.card3d[href="#demon-lord-baa-baa"] .cfoot .dot{margin-top:3px}
 /* 封面：平板/窄窗改为上图下文，标题不压人偶 */
 @media (max-width:1180px){
 .case-cover.tr[data-case="demon-lord-baa-baa"]{--H:clamp(300px,52vw,560px);height:auto;min-height:0}
@@ -2055,7 +2051,8 @@ const CASES=[
   "coverPos": "0% 50%",
   "coverText": "right",
   "tldr": [],
-  "line": "IP figure · Interactive house · Desktop pet",
+  "line": "Toy + desktop pet",
+  "frontRole": "Solo · IP, product, hardware, app",
   "shows": "Figure · house · desktop pet",
   "backTag": "Toy + desktop pet",
   "backSum": "An interactive desk toy and a desktop pet of one character.",
@@ -4158,7 +4155,7 @@ function cardHTML(c){
         <div class="ctop"><span class="mono">${esc(c.tag)}</span><span class="mono">${/\[\[/.test(c.short)?"":fmt(c.short)}</span></div>
         <div class="cimg" style="--mat:${c.cardBg||mat}">${img?`<img src="${esc(img)}" alt="" loading="lazy" draggable="false"${c.cardFit?` style="object-fit:${c.cardFit}"`:""}>`:`<div class="lbl">Photo coming</div>`}</div>
         <div class="cname">${fmt(c.title)}</div>
-        <div class="crole">${fmt(c.meta[0][1])}</div>
+        <div class="crole">${fmt(c.frontRole||c.meta[0][1])}</div>
         <div class="cfoot"><i class="dot" style="--sw:${bg}"></i><span>${fmt(c.line||c.tag)}</span></div>
       </div>
       <div class="face bface">
