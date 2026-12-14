@@ -539,6 +539,19 @@ figcaption{font-size:13.5px;color:var(--muted);margin-top:10px}
 .case-cover[data-case="demon-lord-baa-baa"]>img{aspect-ratio:4/3;object-position:44% 50%}
 .case-cover[data-case="demon-lord-baa-baa"]::before{background:linear-gradient(180deg,rgba(14,17,22,0) 0,rgba(14,17,22,0) calc(75cqw - 60px),#0E1116 75cqw,#0E1116 100%)}
 }
+/* UI 模块：三个菜单面板放在应用同款紫色夜空上，下方是开场里的操作提示 */
+.bb-ui{display:grid;gap:18px;margin-top:8px}
+.bb-ui .stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);align-items:stretch;padding:clamp(22px,4vw,48px) clamp(16px,3vw,40px) clamp(18px,3vw,32px);border-radius:16px;background:linear-gradient(170deg,#2c2448 0%,#4a3a66 55%,#7d5f86 100%)}
+.bb-ui .stage figure{margin:0;display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:start;gap:18px;height:100%}
+.bb-ui .stage img{width:100%;max-width:252px;height:auto;filter:drop-shadow(0 16px 24px rgba(10,6,24,.38))}
+.bb-ui figcaption{font-size:13.5px;line-height:1.5;color:var(--muted);text-align:center}
+.bb-ui .stage figcaption{color:rgba(255,255,255,.72);max-width:252px}
+.bb-ui figcaption b{display:block;color:var(--ink,#fff);font-weight:600;margin-bottom:2px}
+.bb-ui .stage figcaption b{color:#fff}
+.bb-ui .guide{margin:0}
+.bb-ui .guide img{width:100%;height:auto;display:block;border-radius:16px}
+.bb-ui .guide figcaption{text-align:left;margin-top:10px}
+@media (max-width:640px){.bb-ui .stage{grid-template-columns:1fr;gap:28px}.bb-ui .stage img{max-width:230px}}
 /* ---------- end Baa Baa ---------- */
 </style>
 </head>
@@ -2021,7 +2034,7 @@ const CASES=[
    ],
    [
     "Type",
-    "Interactive toy (figure + display house) + desktop pet app"
+    "Interactive companion toy (figure + display house) + desktop pet app"
    ],
    [
     "Year",
@@ -2072,7 +2085,7 @@ const CASES=[
     "wide": true,
     "blocks": [
      {
-      "html": "<div class=\"bb bb-duo\">\n<figure><div class=\"m\"><img src=\"baabaa/img/poster-duo.jpg\" alt=\"The display house on a desk beside a laptop, with Baa Baa floating on the screen\" loading=\"lazy\"></div>\n<figcaption><span class=\"k\">On the desk · render</span><b>The interactive house</b><span>A collectible figure on a small stage under a striped awning. Made to sit beside your monitor, or hang in a corner of the wall. The stage recognises which character is standing on it, and the light under the awning shows how she is doing.</span></figcaption></figure>\n<figure><div class=\"m\"><video src=\"baabaa/vid/hero-desktop.mp4\" poster=\"baabaa/vid/hero-desktop.jpg\" muted loop playsinline autoplay preload=\"metadata\"></video></div>\n<figcaption><span class=\"k\">On the screen · app</span><b>The desktop pet</b><span>The same Baa Baa, living in a corner of your screen. She walks, floats by on balloons, naps and reacts when you play with her, without getting in the way of work.</span></figcaption></figure>\n</div>"
+      "html": "<div class=\"bb bb-duo\">\n<figure><div class=\"m\"><img src=\"baabaa/img/poster-duo.jpg\" alt=\"The display house on a desk beside a laptop, with Baa Baa floating on the screen\" loading=\"lazy\"></div>\n<figcaption><span class=\"k\">On the desk · render</span><b>The interactive house</b><span>A collectible figure on a small stage under a striped awning. Made to sit beside your monitor, or hang in a corner of the wall. The stage recognises which character is standing on it, and the light under the awning shows how she is doing.</span></figcaption></figure>\n<figure><div class=\"m\"><video src=\"baabaa/vid/hero-desktop.mp4\" poster=\"baabaa/vid/hero-desktop.jpg\" muted loop playsinline autoplay preload=\"metadata\"></video></div>\n<figcaption><span class=\"k\">On the screen · app</span><b>The desktop pet</b><span>The same Baa Baa, living in a corner of your screen. She walks, floats by on balloons, naps and reacts when you play with her, without getting in the way of work. Her moods and what she says carry over to the toy on your desk, in the breathing rhythm of its light.</span></figcaption></figure>\n</div>"
      },
      {
       "html": "<div class=\"bb bb-three\">\n<div><span class=\"k\">One character</span><p>The figure and the pet are the same Baa Baa, designed together: same face, same outfits, same personality.</p></div>\n<div><span class=\"k\">One light</span><p>Her hunger, hygiene, mood and reminders on screen show up as colour and rhythm in the house. You can read her from across the room.</p></div>\n<div><span class=\"k\">One relationship</span><p>The figure gives the pet a body in your room. The pet gives the figure a daily life, a voice, and a reason to look over. A figure on a shelf is usually just looked at; this one is looked after.</p></div>\n</div>"
@@ -2353,6 +2366,22 @@ const CASES=[
      },
      {
       "html": "<div class=\"bb bb-cal\">\n<div class=\"you\"><span class=\"d\">YOUR DAY · YOU PICK IT</span><b>Your birthday</b><span>Set it in the menu. She sings, there's cake, and every snack that day is cake.</span></div>\n<div><span class=\"d\">DEC 30 – 31 · FIXED</span><b>Demon Lord Day</b><span>A two-day festival with a crown. On day two she shares a secret.</span></div>\n<div><span class=\"d\">JAN 1 · LUNAR NEW YEAR</span><b>New Year</b><span>Confetti, and a red envelope she claims not to want.</span></div>\n<div><span class=\"d\">FEB 14</span><b>Valentine's</b><span>Floating hearts. Snacks turn into heart chocolate.</span></div>\n<div><span class=\"d\">OCT 25 – 31</span><b>Halloween week</b><span>Bats circle her. On the 31st it's \"her\" holiday.</span></div>\n<div><span class=\"d\">DEC 20 – 26</span><b>Christmas</b><span>Snow falls around her all week.</span></div>\n</div>"
+     }
+    ]
+   },
+   {
+    "id": "interface",
+    "h": "Interface design",
+    "wide": true,
+    "blocks": [
+     {
+      "p": "**Cartoon, minimal, self-explaining.** The interface is part of the character. It keeps the care loop down to a few taps and teaches itself in one line, so the pet stays a light companion rather than another app to manage."
+     },
+     {
+      "html": "<div class=\"bb bb-three\">\n<div><span class=\"k\">Cartoon style</span><p>Thick ink outlines, cream paper, soft colours and chunky icons, drawn in the same hand as Baa Baa. Every panel wears her two little horns, so the menu reads as part of her, not a system window.</p></div>\n<div><span class=\"k\">Minimal companion play</span><p>One right-click card holds everything: four needs, four care buttons, outfits and tricks. No levels, coins or shop. Looking after her takes one tap, then she goes back to keeping you company.</p></div>\n<div><span class=\"k\">Built-in guide</span><p>The intro ends with a one-line guide: click her, pet her, drag her, right-click for more. Every button pairs an icon with a word, and settings are written in plain language, so there is no manual to read.</p></div>\n</div>"
+     },
+     {
+      "html": "<div class=\"bb bb-ui\">\n<div class=\"stage\">\n<figure><img src=\"baabaa/img/ui-menu.png\" alt=\"Right-click menu: needs, care buttons, check-in streak, notes, outfits and tricks\" loading=\"lazy\"><figcaption><b>Menu</b>Needs, care, check-in, notes, outfits and tricks on one card</figcaption></figure>\n<figure><img src=\"baabaa/img/ui-notes.png\" alt=\"Notes and alarms page with three pinned items\" loading=\"lazy\"><figcaption><b>Notes &amp; alarms</b>Type it, pick a time, pin it</figcaption></figure>\n<figure><img src=\"baabaa/img/ui-settings.png\" alt=\"Settings page with size, birthday, roam, app reactions, wellness nudges and language\" loading=\"lazy\"><figcaption><b>Settings</b>Every option says what it does in one line</figcaption></figure>\n</div>\n</div>"
      }
     ]
    },
