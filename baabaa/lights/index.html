@@ -7,22 +7,27 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --bg: #0E1116; --panel: #151a22; --line: rgba(236,239,243,.09); --text: #ECEFF3; --mute: #8b95a3; --accent: #98C1E9; --led: 255,200,110; }
+  :root { --bg: #0E1116; --panel: #151a22; --line: rgba(236,239,243,.09); --text: #ECEFF3; --mute: #8b95a3; --accent: #98C1E9; --led: 255,186,118; }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--text); font: 400 14px/1.45 Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: 22px; padding: 18px; max-width: 1080px; margin: 0 auto; }
   @media (max-width: 760px) { .wrap { grid-template-columns: 1fr; padding: 12px; } }
 
   /* ---- 小屋 ---- */
-  .stage { position: relative; border-radius: 18px; overflow: hidden; background: #07080b; border: 1px solid var(--line); aspect-ratio: 720 / 1000; max-height: 640px; justify-self: center; width: 100%; max-width: 460px; }
-  .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-  .stage .off { filter: grayscale(.6) brightness(.16) contrast(1.1); }
-  .stage .on { opacity: calc(.25 + var(--k, 1) * .75); }
-  .stage .in { -webkit-mask: radial-gradient(30% 25% at 48% 59%, #000 62%, transparent 100%); mask: radial-gradient(30% 25% at 48% 59%, #000 62%, transparent 100%); filter: grayscale(1) brightness(1.08); opacity: var(--k, 1); }
-  .stage .tint { position: absolute; inset: 0; mix-blend-mode: color; opacity: calc(var(--k, 1) * .92);
-    background: radial-gradient(31% 26% at 48% 59%, rgba(var(--led), 1) 0 60%, rgba(var(--led), 0) 100%); }
-  .stage .glow { position: absolute; inset: 0; mix-blend-mode: screen; opacity: var(--k, 1);
-    background: radial-gradient(28% 12% at 50% 39%, rgba(var(--led), .5), rgba(var(--led), 0) 70%), radial-gradient(48% 34% at 49% 58%, rgba(var(--led), .2), rgba(var(--led), 0) 80%), radial-gradient(75% 55% at 50% 55%, rgba(var(--led), .1), rgba(var(--led), 0) 80%); }
+  .stage { position: relative; border-radius: 18px; overflow: hidden; background: #07080b; border: 1px solid var(--line); aspect-ratio: 1086 / 1448; max-height: 660px; justify-self: center; width: 100%; max-width: 495px; isolation: isolate; }
+  .stage img, .stage .lit { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .stage img { object-fit: cover; display: block; }
+  /* 房间：熄灯后的夜里 */
+  .stage .night { filter: brightness(.2) saturate(.55) contrast(1.05); }
+  /* 屋檐灯：从角色头顶往下照。灯光层 = 原图去色 × 灯色，只在光锥里显示 */
+  .stage .lit { opacity: var(--k, 1); }
+  .stage .lit img { filter: grayscale(.45) brightness(1.24) contrast(1.04); }
+  .stage .lit::after { content: ""; position: absolute; inset: 0; background: rgb(var(--led)); mix-blend-mode: multiply; }
+  .stage .cone { -webkit-mask: radial-gradient(ellipse 25% 34% at 50% 39%, #000 0 30%, rgba(0,0,0,.6) 66%, transparent 100%), linear-gradient(#0000 0 36.4%, #000 37.6%); -webkit-mask-composite: source-in; mask: radial-gradient(ellipse 25% 34% at 50% 39%, #000 0 30%, rgba(0,0,0,.6) 66%, transparent 100%) intersect, linear-gradient(#0000 0 36.4%, #000 37.6%); }
+  .stage .spill { opacity: calc(var(--k, 1) * .38); -webkit-mask: radial-gradient(ellipse 52% 40% at 50% 50%, #000 0 20%, transparent 100%); mask: radial-gradient(ellipse 52% 40% at 50% 50%, #000 0 20%, transparent 100%); }
+  .stage .lamp { position: absolute; inset: 0; mix-blend-mode: screen; opacity: var(--k, 1); pointer-events: none;
+    background: radial-gradient(ellipse 13% 2.6% at 50% 37.4%, rgba(255,255,255,.75), rgba(var(--led),.55) 45%, rgba(var(--led),0) 100%),
+                radial-gradient(ellipse 22% 16% at 50% 42%, rgba(var(--led),.28), rgba(var(--led),0) 100%); }
   .stage .hud { position: absolute; left: 12px; right: 12px; top: 12px; display: flex; justify-content: space-between; gap: 8px; font: 500 11px/1 "Geist Mono", monospace; letter-spacing: .04em; }
   .chip { padding: 6px 9px; border-radius: 99px; background: rgba(8,10,14,.62); border: 1px solid var(--line); backdrop-filter: blur(6px); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
   .chip i { width: 7px; height: 7px; border-radius: 50%; background: #3a404a; }
@@ -72,13 +77,13 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="stage" id="stage" aria-label="Baa Baa's house, lit by the LED ring">
-    <img class="off" src="house.jpg" alt="">
-    <img class="on" src="house.jpg" alt="3D-printed Baa Baa house with the figure inside">
-    <img class="in" src="house.jpg" alt="">
-    <div class="tint"></div><div class="glow"></div>
+  <div class="stage" id="stage" aria-label="Baa Baa's house, lit by the LED ring inside the awning">
+    <img class="night" src="house.jpg" alt="Baa Baa's display house with the figure on the stage, lit from inside the awning">
+    <div class="lit spill"><img src="house.jpg" alt=""></div>
+    <div class="lit cone"><img src="house.jpg" alt=""></div>
+    <div class="lamp"></div>
     <div class="hud"><span class="chip" id="nfcChip"><i></i>NFC · Baa Baa home</span><span class="chip" id="bleChip"><i></i>BLE</span></div>
-    <div class="away"><div><b>No one's home</b>Put Baa Baa back on the NFC pad</div></div>
+    <div class="away"><div><b>No one's home</b>Put Baa Baa back on the stage</div></div>
     <div class="ring-label" id="ringLabel">WS2812B · 8 LEDs</div>
     <div class="ring"><svg viewBox="-50 -50 100 100" id="ring" aria-hidden="true"></svg></div>
   </div>
@@ -97,10 +102,10 @@
     <div class="btns two">
       <button data-act="remind">⏰ Reminder</button><button data-act="sleep" aria-pressed="false" id="sleepBtn">🌙 Sleep</button>
     </div>
-    <p class="hint">Drag the sliders, or tap a care button and watch the sliders move.</p>
+    <p class="hint">Drag the sliders, or tap a care button. The light inside the awning follows her state.</p>
 
     <div class="toggles">
-      <div class="tg"><div>Baa Baa on the pad<small>NFC tag on her feet</small></div><button class="switch" role="switch" aria-checked="true" id="nfc" aria-label="Baa Baa on the pad"></button></div>
+      <div class="tg"><div>Baa Baa on the stage<small>NFC tag in her feet</small></div><button class="switch" role="switch" aria-checked="true" id="nfc" aria-label="Baa Baa on the stage"></button></div>
       <div class="tg"><div>Laptop connected<small>Bluetooth Low Energy</small></div><button class="switch" role="switch" aria-checked="true" id="ble" aria-label="Laptop connected"></button></div>
       <div class="tg"><div>Battery<small id="batTxt">76%</small></div><input id="bat" type="range" min="0" max="100" value="76" style="--c:#98C1E9;max-width:150px" aria-label="Battery"></div>
     </div>
@@ -113,17 +118,17 @@
 // ---------- 灯光规则（和实体小屋固件同一套优先级） ----------
 const MODES = {
   OFF:               { name: 'Lights out',      rgb: [0, 0, 0],        fx: 'off' },
-  WARM_STEADY:       { name: 'Doing fine',      rgb: [255, 196, 108],  fx: 'steady' },
-  PINK_BREATHE:      { name: 'Very happy',      rgb: [255, 120, 180],  fx: 'breathe' },
-  ORANGE_BLINK_SLOW: { name: 'Hungry',          rgb: [255, 140, 40],   fx: 'blinkSlow' },
-  RED_PULSE:         { name: 'Starving',        rgb: [255, 40, 40],    fx: 'pulseFast' },
-  GREEN_BLINK:       { name: 'Needs a bath',    rgb: [70, 220, 120],   fx: 'blinkPeriodic' },
-  BLUE_BREATHE_DIM:  { name: 'Feeling low',     rgb: [70, 120, 255],   fx: 'breatheDim' },
-  MAGENTA_IRREGULAR: { name: 'Angry',           rgb: [230, 40, 220],   fx: 'irregular' },
-  WARM_FADE_OUT:     { name: 'Asleep',          rgb: [255, 214, 160],  fx: 'fadeOut' },
-  CYAN_FLASH:        { name: 'Laptop connected', rgb: [60, 230, 255],  fx: 'flash' },
-  RED_INTERVAL:      { name: 'Low battery',     rgb: [255, 50, 50],    fx: 'interval' },
-  AMBER_DOUBLE_BLINK:{ name: 'Reminder!',       rgb: [255, 176, 0],    fx: 'double' },
+  WARM_STEADY:       { name: 'Doing fine',      rgb: [255, 186, 118],  fx: 'steady' },
+  PINK_BREATHE:      { name: 'Very happy',      rgb: [255, 146, 186],  fx: 'breathe' },
+  ORANGE_BLINK_SLOW: { name: 'Hungry',          rgb: [255, 146, 58],   fx: 'blinkSlow' },
+  RED_PULSE:         { name: 'Starving',        rgb: [255, 74, 62],    fx: 'pulseFast' },
+  GREEN_BLINK:       { name: 'Needs a bath',    rgb: [118, 226, 160],   fx: 'blinkPeriodic' },
+  BLUE_BREATHE_DIM:  { name: 'Feeling low',     rgb: [118, 156, 255],   fx: 'breatheDim' },
+  MAGENTA_IRREGULAR: { name: 'Angry',           rgb: [232, 96, 218],   fx: 'irregular' },
+  WARM_FADE_OUT:     { name: 'Asleep',          rgb: [255, 208, 160],  fx: 'fadeOut' },
+  CYAN_FLASH:        { name: 'Laptop connected', rgb: [110, 222, 255],  fx: 'flash' },
+  RED_INTERVAL:      { name: 'Low battery',     rgb: [255, 84, 72],    fx: 'interval' },
+  AMBER_DOUBLE_BLINK:{ name: 'Reminder!',       rgb: [255, 184, 64],    fx: 'double' },
 };
 const S = { hunger: 20, hygiene: 80, mood: 75, nfc: true, ble: true, battery: 76, sleep: false };
 let event = null;            // 短暂事件：{ mode, until, why }
@@ -171,7 +176,7 @@ const leds = [...ring.querySelectorAll('.ld')], glows = [...ring.querySelectorAl
 // ---------- 画面 ----------
 const $ = (id) => document.getElementById(id);
 const stage = $('stage'), root = document.documentElement;
-let cur = null, curT0 = 0, shown = { k: 1, rgb: [255, 196, 108] };
+let cur = null, curT0 = 0, shown = { k: 1, rgb: [255, 186, 118] };
 function frame(t) {
   const [mode, why] = decide();
   if (mode !== cur) { cur = mode; curT0 = t; onMode(mode, why); }
