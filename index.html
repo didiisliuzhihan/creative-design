@@ -2053,7 +2053,10 @@ const CASES=[
   "coverText": "right",
   "tldr": [],
   "line": "IP figure · Interactive house · Desktop pet",
-  "shows": "Figure · house · desktop pet · light feedback",
+  "shows": "Figure · house · desktop pet",
+  "backTag": "Toy + desktop pet",
+  "backSum": "An interactive desk toy and a desktop pet of one character.",
+  "backRole": "Solo · IP, product, hardware, app",
   "fit": [
    "Character & IP design",
    "Product design",
@@ -4156,11 +4159,11 @@ function cardHTML(c){
         <div class="cfoot"><i class="dot" style="--sw:${bg}"></i><span>${fmt(c.line||c.tag)}</span></div>
       </div>
       <div class="face bface">
-        <p class="mono">${esc(c.tag)}${/\[\[/.test(c.year)?"":" · "+fmt(c.year)}</p>
+        <p class="mono">${esc(c.backTag||c.tag)}${/\[\[/.test(c.year)?"":" · "+fmt(c.year)}</p>
         <h4>${fmt(c.title)}</h4>
-        <p class="bsum">${fmt(c.summary)}</p>
+        <p class="bsum">${fmt(c.backSum||c.summary)}</p>
         <dl class="bmeta">
-          <div><dt>${esc(c.meta[0][0])}</dt><dd>${fmt(c.meta[0][1])}</dd></div>
+          <div><dt>${esc(c.meta[0][0])}</dt><dd>${fmt(c.backRole||c.meta[0][1])}</dd></div>
           <div><dt>Shows</dt><dd>${fmt(c.shows||c.line||c.meta[3][1])}</dd></div>
         </dl>
         <span class="bcta">Open project <span>→</span></span>
