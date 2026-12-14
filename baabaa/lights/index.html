@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baa Baa Home: light prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0E1116; --panel: #151a22; --line: rgba(236,239,243,.09); --text: #ECEFF3; --mute: #8b95a3; --accent: #98C1E9; --led: 255,200,110; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font: 400 14px/1.45 Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: 22px; padding: 18px; max-width: 1080px; margin: 0 auto; }
+  @media (max-width: 760px) { .wrap { grid-template-columns: 1fr; padding: 12px; } }
+
+  /* ---- 小屋 ---- */
+  .stage { position: relative; border-radius: 18px; overflow: hidden; background: #07080b; border: 1px solid var(--line); aspect-ratio: 720 / 1000; max-height: 640px; justify-self: center; width: 100%; max-width: 460px; }
+  .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .stage .off { filter: grayscale(.6) brightness(.16) contrast(1.1); }
+  .stage .on { opacity: calc(.25 + var(--k, 1) * .75); }
+  .stage .in { -webkit-mask: radial-gradient(30% 25% at 48% 59%, #000 62%, transparent 100%); mask: radial-gradient(30% 25% at 48% 59%, #000 62%, transparent 100%); filter: grayscale(1) brightness(1.08); opacity: var(--k, 1); }
+  .stage .tint { position: absolute; inset: 0; mix-blend-mode: color; opacity: calc(var(--k, 1) * .92);
+    background: radial-gradient(31% 26% at 48% 59%, rgba(var(--led), 1) 0 60%, rgba(var(--led), 0) 100%); }
+  .stage .glow { position: absolute; inset: 0; mix-blend-mode: screen; opacity: var(--k, 1);
+    background: radial-gradient(28% 12% at 50% 39%, rgba(var(--led), .5), rgba(var(--led), 0) 70%), radial-gradient(48% 34% at 49% 58%, rgba(var(--led), .2), rgba(var(--led), 0) 80%), radial-gradient(75% 55% at 50% 55%, rgba(var(--led), .1), rgba(var(--led), 0) 80%); }
+  .stage .hud { position: absolute; left: 12px; right: 12px; top: 12px; display: flex; justify-content: space-between; gap: 8px; font: 500 11px/1 "Geist Mono", monospace; letter-spacing: .04em; }
+  .chip { padding: 6px 9px; border-radius: 99px; background: rgba(8,10,14,.62); border: 1px solid var(--line); backdrop-filter: blur(6px); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .chip i { width: 7px; height: 7px; border-radius: 50%; background: #3a404a; }
+  .chip.ok i { background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+  .ring { position: absolute; right: 12px; bottom: 12px; width: 84px; height: 84px; padding: 8px; border-radius: 50%; background: rgba(8,10,14,.7); border: 1px solid var(--line); backdrop-filter: blur(6px); }
+  .ring svg { width: 100%; height: 100%; overflow: visible; }
+  .ring-label { position: absolute; right: 12px; bottom: 102px; text-align: right; font: 500 10px/1 "Geist Mono", monospace; color: var(--mute); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 1px 3px #000; }
+  .away { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font: 500 13px/1.5 Geist; color: var(--mute); pointer-events: none; opacity: 0; transition: opacity .4s; }
+  .away b { display: block; color: var(--text); font: 600 15px/1.3 "Bricolage Grotesque"; }
+  .stage.is-away .away { opacity: 1; }
+
+  /* ---- 控制面板 ---- */
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 16px; }
+  .head { display: flex; align-items: center; justify-content: space-between; }
+  .head h1 { margin: 0; font: 700 18px/1 "Bricolage Grotesque", sans-serif; letter-spacing: -.01em; }
+  .state { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 14px; background: #0f1319; border: 1px solid var(--line); }
+  .sw { flex: none; width: 34px; height: 34px; border-radius: 50%; background: rgb(var(--led)); box-shadow: 0 0 18px rgba(var(--led), .8); opacity: max(.25, var(--k, 1)); }
+  .state b { display: block; font: 600 15px/1.2 "Bricolage Grotesque"; }
+  .state small { font: 500 11px/1.2 "Geist Mono", monospace; color: var(--mute); letter-spacing: .03em; }
+  .why { margin-left: auto; text-align: right; font: 500 10px/1.3 "Geist Mono", monospace; color: var(--mute); max-width: 120px; }
+  .sl { display: grid; gap: 7px; }
+  .sl label { display: flex; justify-content: space-between; font-weight: 500; }
+  .sl label span { font: 500 12px "Geist Mono", monospace; color: var(--mute); }
+  .sl label em { font-style: normal; color: var(--mute); font-weight: 400; font-size: 12px; }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 99px; background: linear-gradient(90deg, var(--c) var(--p, 50%), #262c36 var(--p, 50%)); outline: none; cursor: pointer; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 2px 6px rgba(0,0,0,.5); }
+  input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 0; }
+  input[type=range]:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .btns.two { grid-template-columns: 1fr 1fr; }
+  button { font: 600 13px Geist, sans-serif; color: var(--text); background: #1d232d; border: 1px solid var(--line); border-radius: 12px; padding: 10px 8px; cursor: pointer; transition: background .15s, transform .1s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  button:hover { background: #252c38; } button:active { transform: scale(.97); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button[aria-pressed=true] { background: #2a3442; border-color: rgba(152,193,233,.45); }
+  .toggles { display: grid; gap: 8px; }
+  .tg { display: flex; align-items: center; justify-content: space-between; font-weight: 500; }
+  .tg small { display: block; color: var(--mute); font-weight: 400; font-size: 12px; }
+  .switch { width: 42px; height: 24px; padding: 0; border-radius: 99px; background: #2a303b; position: relative; flex: none; }
+  .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left .18s; }
+  .switch[aria-checked=true] { background: #3d7fd0; } .switch[aria-checked=true]::after { left: 21px; }
+  .pk { font: 400 11.5px/1.55 "Geist Mono", monospace; background: #0b0e13; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; color: #c9d4e1; white-space: pre; overflow: auto; }
+  .pk .d { color: var(--mute); display: block; margin-bottom: 4px; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; }
+  .pk .k { color: #9ecbff; } .pk .s { color: #b5e3a0; } .pk .n { color: #ffcf8a; } .pk .b { color: #e3a0ff; }
+  .flash { animation: fl .6s ease; } @keyframes fl { from { background: #1e2a3a; } }
+  .hint { color: var(--mute); font-size: 12px; margin: -6px 0 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage" id="stage" aria-label="Baa Baa's house, lit by the LED ring">
+    <img class="off" src="house.jpg" alt="">
+    <img class="on" src="house.jpg" alt="3D-printed Baa Baa house with the figure inside">
+    <img class="in" src="house.jpg" alt="">
+    <div class="tint"></div><div class="glow"></div>
+    <div class="hud"><span class="chip" id="nfcChip"><i></i>NFC · Baa Baa home</span><span class="chip" id="bleChip"><i></i>BLE</span></div>
+    <div class="away"><div><b>No one's home</b>Put Baa Baa back on the NFC pad</div></div>
+    <div class="ring-label" id="ringLabel">WS2812B · 8 LEDs</div>
+    <div class="ring"><svg viewBox="-50 -50 100 100" id="ring" aria-hidden="true"></svg></div>
+  </div>
+
+  <div class="panel">
+    <div class="head"><h1>BAA BAA HOME</h1><span class="chip" id="batChip" style="font:500 11px 'Geist Mono'">🔋 76%</span></div>
+    <div class="state" aria-live="polite"><div class="sw"></div><div><b id="stName">Doing fine</b><small id="stCode">WARM_STEADY</small></div><div class="why" id="stWhy">default</div></div>
+
+    <div class="sl"><label for="hunger">Hunger <em>higher = hungrier</em><span id="hungerV">20</span></label><input id="hunger" type="range" min="0" max="100" value="20" style="--c:#f59e4b"></div>
+    <div class="sl"><label for="hygiene">Hygiene<span id="hygieneV">80</span></label><input id="hygiene" type="range" min="0" max="100" value="80" style="--c:#5ec4a0"></div>
+    <div class="sl"><label for="mood">Mood<span id="moodV">75</span></label><input id="mood" type="range" min="0" max="100" value="75" style="--c:#f48fb1"></div>
+
+    <div class="btns">
+      <button data-act="feed">🍪 Feed</button><button data-act="bath">🫧 Bath</button><button data-act="pet">🤚 Pet</button>
+    </div>
+    <div class="btns two">
+      <button data-act="remind">⏰ Reminder</button><button data-act="sleep" aria-pressed="false" id="sleepBtn">🌙 Sleep</button>
+    </div>
+    <p class="hint">Drag the sliders, or tap a care button and watch the sliders move.</p>
+
+    <div class="toggles">
+      <div class="tg"><div>Baa Baa on the pad<small>NFC tag on her feet</small></div><button class="switch" role="switch" aria-checked="true" id="nfc" aria-label="Baa Baa on the pad"></button></div>
+      <div class="tg"><div>Laptop connected<small>Bluetooth Low Energy</small></div><button class="switch" role="switch" aria-checked="true" id="ble" aria-label="Laptop connected"></button></div>
+      <div class="tg"><div>Battery<small id="batTxt">76%</small></div><input id="bat" type="range" min="0" max="100" value="76" style="--c:#98C1E9;max-width:150px" aria-label="Battery"></div>
+    </div>
+
+    <div class="pk" id="pkOut"></div>
+    <div class="pk" id="pkIn"></div>
+  </div>
+</div>
+<script>
+// ---------- 灯光规则（和实体小屋固件同一套优先级） ----------
+const MODES = {
+  OFF:               { name: 'Lights out',      rgb: [0, 0, 0],        fx: 'off' },
+  WARM_STEADY:       { name: 'Doing fine',      rgb: [255, 196, 108],  fx: 'steady' },
+  PINK_BREATHE:      { name: 'Very happy',      rgb: [255, 120, 180],  fx: 'breathe' },
+  ORANGE_BLINK_SLOW: { name: 'Hungry',          rgb: [255, 140, 40],   fx: 'blinkSlow' },
+  RED_PULSE:         { name: 'Starving',        rgb: [255, 40, 40],    fx: 'pulseFast' },
+  GREEN_BLINK:       { name: 'Needs a bath',    rgb: [70, 220, 120],   fx: 'blinkPeriodic' },
+  BLUE_BREATHE_DIM:  { name: 'Feeling low',     rgb: [70, 120, 255],   fx: 'breatheDim' },
+  MAGENTA_IRREGULAR: { name: 'Angry',           rgb: [230, 40, 220],   fx: 'irregular' },
+  WARM_FADE_OUT:     { name: 'Asleep',          rgb: [255, 214, 160],  fx: 'fadeOut' },
+  CYAN_FLASH:        { name: 'Laptop connected', rgb: [60, 230, 255],  fx: 'flash' },
+  RED_INTERVAL:      { name: 'Low battery',     rgb: [255, 50, 50],    fx: 'interval' },
+  AMBER_DOUBLE_BLINK:{ name: 'Reminder!',       rgb: [255, 176, 0],    fx: 'double' },
+};
+const S = { hunger: 20, hygiene: 80, mood: 75, nfc: true, ble: true, battery: 76, sleep: false };
+let event = null;            // 短暂事件：{ mode, until, why }
+let sleepAt = 0;
+
+function decide() {           // 返回 [mode, why]
+  if (event && performance.now() < event.until) return [event.mode, event.why];
+  if (!S.nfc) return ['OFF', 'CAT_AWAY'];
+  if (S.sleep) return ['WARM_FADE_OUT', 'bedtime'];
+  if (S.battery <= 15) return ['RED_INTERVAL', 'battery ≤ 15%'];
+  if (S.hunger >= 80) return ['RED_PULSE', 'hunger ≥ 80 · top priority'];
+  if (S.hygiene <= 30) return ['GREEN_BLINK', 'hygiene ≤ 30'];
+  if (S.hunger >= 55) return ['ORANGE_BLINK_SLOW', 'hunger ≥ 55'];
+  if (S.mood <= 15) return ['MAGENTA_IRREGULAR', 'mood ≤ 15'];
+  if (S.mood <= 35) return ['BLUE_BREATHE_DIM', 'mood ≤ 35'];
+  if (S.mood >= 85 && S.hunger <= 30 && S.hygiene >= 70) return ['PINK_BREATHE', 'all needs met'];
+  return ['WARM_STEADY', 'default'];
+}
+function intensity(fx, t, t0) {   // 0..1
+  const s = (t - t0) / 1000;
+  switch (fx) {
+    case 'off': return 0;
+    case 'steady': return 1;
+    case 'breathe': return .45 + .55 * (.5 - .5 * Math.cos(s * Math.PI * 2 / 3.2));
+    case 'breatheDim': return .18 + .3 * (.5 - .5 * Math.cos(s * Math.PI * 2 / 4));
+    case 'blinkSlow': return (s % 2) < 1.1 ? 1 : .12;
+    case 'pulseFast': return .2 + .8 * Math.pow(.5 - .5 * Math.cos(s * Math.PI * 2 / .45), 2);
+    case 'blinkPeriodic': { const p = s % 3; return p < .25 || (p > .5 && p < .75) ? 1 : .35; }
+    case 'irregular': { const n = Math.sin(s * 7.1) + Math.sin(s * 13.7) * .7 + Math.sin(s * 3.3) * .5; return n > .6 ? 1 : n > -.2 ? .55 : .15; }
+    case 'fadeOut': return Math.max(.04, 1 - s / 4);
+    case 'flash': { const p = s % .9; return p < .12 || (p > .25 && p < .37) ? 1 : .15; }
+    case 'interval': { const p = s % 2.4; return p < .35 ? 1 : .05; }
+    case 'double': { const p = s % 1.1; return p < .14 || (p > .28 && p < .42) ? 1 : .18; }
+  }
+  return 1;
+}
+
+// ---------- 灯环 ----------
+const ring = document.getElementById('ring');
+ring.innerHTML = '<defs><filter id="g" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3"/></filter></defs><circle r="38" fill="none" stroke="#1b1f27" stroke-width="16"/>' +
+  Array.from({ length: 8 }, (_, i) => { const a = i / 8 * Math.PI * 2 - Math.PI / 2, x = Math.cos(a) * 38, y = Math.sin(a) * 38;
+    return `<rect x="${x - 6}" y="${y - 6}" width="12" height="12" rx="2" fill="#2b2f37"/><circle class="lg" cx="${x}" cy="${y}" r="8" filter="url(#g)"/><circle class="ld" cx="${x}" cy="${y}" r="4.5"/>`; }).join('');
+const leds = [...ring.querySelectorAll('.ld')], glows = [...ring.querySelectorAll('.lg')];
+
+// ---------- 画面 ----------
+const $ = (id) => document.getElementById(id);
+const stage = $('stage'), root = document.documentElement;
+let cur = null, curT0 = 0, shown = { k: 1, rgb: [255, 196, 108] };
+function frame(t) {
+  const [mode, why] = decide();
+  if (mode !== cur) { cur = mode; curT0 = t; onMode(mode, why); }
+  const M = MODES[mode];
+  const k = intensity(M.fx, t, curT0);
+  // 颜色平滑过渡
+  shown.rgb = shown.rgb.map((v, i) => v + (M.rgb[i] - v) * .15 || M.rgb[i]);
+  shown.k += (k - shown.k) * (M.fx === 'steady' || M.fx === 'off' || M.fx.includes('breathe') || M.fx === 'fadeOut' ? .08 : .5);
+  const rgb = shown.rgb.map(Math.round).join(',');
+  root.style.setProperty('--led', rgb); root.style.setProperty('--k', shown.k.toFixed(3));
+  const chase = M.fx === 'flash' ? Math.floor((t - curT0) / 70) % 8 : -1;
+  leds.forEach((l, i) => {
+    const kk = chase >= 0 ? (i === chase || i === (chase + 7) % 8 ? 1 : .15) * shown.k : shown.k;
+    const c = `rgba(${rgb},${Math.max(.08, kk)})`;
+    l.setAttribute('fill', kk < .06 ? '#3a3f48' : c); glows[i].setAttribute('fill', `rgba(${rgb},${kk * .9})`);
+  });
+  requestAnimationFrame(frame);
+}
+function onMode(mode, why) {
+  const M = MODES[mode];
+  $('stName').textContent = M.name; $('stCode').textContent = mode; $('stWhy').textContent = why;
+  stage.classList.toggle('is-away', mode === 'OFF');
+  sendOut();
+}
+
+// ---------- 数据包预览 ----------
+const hl = (o) => JSON.stringify(o, null, 2)
+  .replace(/"(\w+)":/g, '<span class="k">"$1"</span>:')
+  .replace(/: "([^"]*)"/g, ': <span class="s">"$1"</span>')
+  .replace(/: (-?\d+)/g, ': <span class="n">$1</span>')
+  .replace(/: (true|false)/g, ': <span class="b">$1</span>');
+let extra = null;
+function sendOut() {
+  const pk = extra || { hunger: S.hunger, hygiene: S.hygiene, mood: S.mood, led: decide()[0] };
+  $('pkOut').innerHTML = '<span class="d">Laptop → house · BLE GATT write</span>' + hl(pk);
+  $('pkOut').classList.remove('flash'); void $('pkOut').offsetWidth; $('pkOut').classList.add('flash');
+}
+function sendIn(ev) {
+  $('pkIn').innerHTML = '<span class="d">House → laptop · BLE notify</span>' + hl(ev);
+  $('pkIn').classList.remove('flash'); void $('pkIn').offsetWidth; $('pkIn').classList.add('flash');
+}
+
+// ---------- 交互 ----------
+const sliders = ['hunger', 'hygiene', 'mood'];
+function paint(id) { const el = $(id); el.style.setProperty('--p', el.value + '%'); $(id + 'V').textContent = el.value; }
+sliders.forEach(id => { paint(id); $(id).addEventListener('input', () => { S[id] = +$(id).value; paint(id); extra = null; sendOut(); }); });
+function tween(changes) {   // 按钮：滑块自己滑过去
+  const from = { ...S }, t0 = performance.now(), D = 700;
+  const step = (t) => {
+    const p = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - p, 3);
+    for (const k in changes) { S[k] = Math.round(from[k] + (Math.max(0, Math.min(100, from[k] + changes[k])) - from[k]) * e); $(k).value = S[k]; paint(k); }
+    if (p < 1) requestAnimationFrame(step); else sendOut();
+  };
+  requestAnimationFrame(step);
+}
+function flashEvent(mode, ms, why, pk) { event = { mode, until: performance.now() + ms, why }; extra = pk || null; cur = null; setTimeout(() => { if (extra === pk) { extra = null; sendOut(); } }, ms + 50); }
+document.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => {
+  const a = b.dataset.act;
+  if (a !== 'sleep' && a !== 'remind' && S.sleep) { S.sleep = false; $('sleepBtn').setAttribute('aria-pressed', 'false'); }
+  if (a === 'feed') tween({ hunger: -35, mood: 5 });
+  if (a === 'bath') tween({ hygiene: 45, mood: -4 });
+  if (a === 'pet') tween({ mood: 22 });
+  if (a === 'sleep') { S.sleep = !S.sleep; b.setAttribute('aria-pressed', String(S.sleep)); extra = null; cur = null; }
+  if (a === 'remind') flashEvent('AMBER_DOUBLE_BLINK', 3300, 'note alarm · event', { event: 'REMINDER', text: 'Stand-up meeting', time: '10:00', led: 'AMBER_DOUBLE_BLINK' });
+}));
+function toggle(id, fn) { const el = $(id); el.addEventListener('click', () => { const on = el.getAttribute('aria-checked') !== 'true'; el.setAttribute('aria-checked', String(on)); fn(on); }); }
+toggle('nfc', (on) => {
+  S.nfc = on; $('nfcChip').classList.toggle('ok', on);
+  sendIn({ event: on ? 'TAG_DETECTED' : 'TAG_REMOVED', uid: '04A132BC198001', present: on, battery: S.battery });
+  if (on) flashEvent('WARM_STEADY', 600, 'CAT_HOME'); cur = null;
+});
+toggle('ble', (on) => {
+  S.ble = on; $('bleChip').classList.toggle('ok', on);
+  if (on) flashEvent('CYAN_FLASH', 1800, 'BLE connected · event', { event: 'CONNECTED' });
+  else { extra = null; cur = null; }
+});
+$('bat').addEventListener('input', () => { S.battery = +$('bat').value; $('bat').style.setProperty('--p', S.battery + '%'); $('batTxt').textContent = $('batChip').textContent = '🔋 ' + S.battery + '%'; $('batTxt').textContent = S.battery + '%'; cur = null; });
+$('bat').style.setProperty('--p', '76%');
+$('nfcChip').classList.add('ok'); $('bleChip').classList.add('ok');
+sendIn({ event: 'TAG_DETECTED', uid: '04A132BC198001', present: true, battery: 76 });
+requestAnimationFrame(frame);
+
+// 嵌在作品集里时，把高度告诉外层页面
+const report = () => parent !== window && parent.postMessage({ baabaaHeight: document.documentElement.scrollHeight }, '*');
+new ResizeObserver(report).observe(document.body); addEventListener('load', report);
+</script>
+</body>
+</html>

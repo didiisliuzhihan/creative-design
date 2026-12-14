@@ -394,6 +394,115 @@ figcaption{font-size:13.5px;color:var(--muted);margin-top:10px}
 .next h3{font-size:clamp(28px,4vw,44px);margin-top:8px}
 .next .go{font-family:var(--mono);font-size:24px;color:var(--accent);transition:transform .2s}
 .next:hover .go{transform:translateX(6px)}
+/* ---------- Demon Lord Baa Baa: page-only blocks (html + embed) ---------- */
+.embed{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0E1116}
+.embed iframe{display:block;width:100%;height:var(--h,760px);border:0;background:#0E1116}
+.embed-note{font-size:14px;color:var(--muted)}
+.embed-note a{color:var(--accent)}
+.bb{font-size:15px;line-height:1.5;color:var(--fg)}
+.bb .mono{font-size:11.5px}
+.bb-flow{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:10px;align-items:stretch}
+.bb-flow>div{position:relative;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:14px 14px 16px;display:flex;flex-direction:column;gap:6px}
+.bb-flow>div+div::before{content:"→";position:absolute;left:-12px;top:50%;transform:translate(-50%,-50%);color:var(--muted);font-family:var(--mono);font-size:13px}
+.bb-flow b{font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:-.01em}
+.bb-flow .x{color:var(--muted);font-size:13.5px}
+.bb-flow .k{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.bb-flow .no{opacity:.55}
+.bb-flow .no b{text-decoration:line-through;text-decoration-thickness:1px}
+.bb-flow .yes{border-color:color-mix(in srgb,var(--attic) 70%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--attic) 40%,transparent) inset}
+@media (max-width:760px){.bb-flow{grid-template-columns:1fr 1fr}.bb-flow>div+div::before{display:none}}
+@media (max-width:440px){.bb-flow{grid-template-columns:1fr}}
+.bb-arch{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center}
+.bb-node{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:16px;text-align:center}
+.bb-node b{display:block;font-family:var(--display);font-weight:600;font-size:17px}
+.bb-node span{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.bb-node .sub{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.bb-node .sub i{font-style:normal;font-family:var(--mono);font-size:11px;padding:3px 7px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.bb-link{font-family:var(--mono);font-size:11px;color:var(--muted);text-align:center;line-height:1.3}
+.bb-link::before{content:"⇄";display:block;font-size:18px;color:var(--accent)}
+@media (max-width:760px){.bb-arch{grid-template-columns:1fr}.bb-link::before{content:"⇅"}}
+.bb-table{width:100%;border-collapse:collapse;font-size:14.5px}
+.bb-table th,.bb-table td{text-align:left;padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.bb-table th{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.bb-table code,.bb code{font-family:var(--mono);font-size:12.5px;background:var(--accent-soft);color:var(--accent);padding:2px 6px;border-radius:6px}
+.bb-table tr.new td{background:color-mix(in srgb,#FFB000 9%,transparent)}
+.bb-tag{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:99px;background:#FFB000;color:#1d1400;margin-left:6px;vertical-align:2px}
+.led{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);vertical-align:middle;margin-right:10px}
+.led.steady{} .led.breathe{animation:bbBreathe 3.2s ease-in-out infinite} .led.dim{animation:bbDim 4s ease-in-out infinite}
+.led.blink{animation:bbBlink 2s steps(1) infinite} .led.pulse{animation:bbPulse .45s ease-in-out infinite alternate}
+.led.periodic{animation:bbPeriodic 3s steps(1) infinite} .led.irregular{animation:bbIrr 1.7s steps(1) infinite}
+.led.fade{animation:bbFade 4s ease-out infinite} .led.flash{animation:bbPeriodic .9s steps(1) infinite} .led.interval{animation:bbInterval 2.4s steps(1) infinite}
+.led.double{animation:bbDouble 1.1s steps(1) infinite}
+@keyframes bbBreathe{0%,100%{opacity:.35}50%{opacity:1}} @keyframes bbDim{0%,100%{opacity:.15}50%{opacity:.5}}
+@keyframes bbBlink{0%{opacity:1}55%{opacity:.12}} @keyframes bbPulse{from{opacity:.2}to{opacity:1}}
+@keyframes bbPeriodic{0%{opacity:1}8%{opacity:.35}17%{opacity:1}25%{opacity:.35}}
+@keyframes bbIrr{0%{opacity:1}12%{opacity:.2}20%{opacity:.8}44%{opacity:.15}52%{opacity:1}70%{opacity:.4}}
+@keyframes bbFade{0%{opacity:1}90%{opacity:.04}100%{opacity:.04}} @keyframes bbInterval{0%{opacity:1}15%{opacity:.05}}
+@keyframes bbDouble{0%{opacity:1}13%{opacity:.18}26%{opacity:1}39%{opacity:.18}}
+.bb-prio{display:grid;gap:6px}
+.bb-prio>div{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.bb-prio>div:nth-child(1){margin-inline:0}.bb-prio>div:nth-child(2){margin-inline:2%}.bb-prio>div:nth-child(3){margin-inline:4%}.bb-prio>div:nth-child(4){margin-inline:6%}.bb-prio>div:nth-child(5){margin-inline:8%}.bb-prio>div:nth-child(6){margin-inline:10%}
+.bb-prio .n{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.bb-prio b{font-weight:600}
+.bb-prio small{color:var(--muted);font-size:13px}
+.bb-code{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+.bb-code pre{margin:0;font-family:var(--mono);font-size:13px;line-height:1.55;background:#0B0E13;color:#C9D4E1;border:1px solid var(--line);border-radius:14px;padding:14px 16px;overflow:auto}
+.bb-code pre .d{display:block;color:#8b95a3;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.bb-code pre .k{color:#9ecbff}.bb-code pre .s{color:#b5e3a0}.bb-code pre .n{color:#ffcf8a}.bb-code pre .b{color:#e3a0ff}
+.bb-code .mid{font-family:var(--mono);font-size:11px;color:var(--muted);text-align:center}
+.bb-code .mid::before{content:"⇄";display:block;font-size:20px;color:var(--accent)}
+@media (max-width:760px){.bb-code{grid-template-columns:1fr}}
+.bb-bom{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.bb-bom figure{margin:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden;display:flex;flex-direction:column}
+.bb-bom .im{background:#fff;aspect-ratio:1/1;overflow:hidden}
+.bb-bom img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);display:block}
+.bb-bom figcaption{padding:10px 12px 12px;display:grid;gap:2px}
+.bb-bom .no{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.05em}
+.bb-bom b{font-size:14px;line-height:1.3}
+.bb-bom span{font-size:12.5px;color:var(--muted);line-height:1.35}
+.bb-bom .c{font-family:var(--mono);font-size:12px;color:var(--accent);margin-top:4px}
+.bb-total{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--accent-soft);font-family:var(--mono);font-size:12.5px;color:var(--accent)}
+.bb-wire svg{width:100%;height:auto;display:block}
+.bb-wire svg text{font-family:var(--mono);fill:var(--fg)}
+.bb-wire svg .mut{fill:var(--muted)}
+.bb-wire svg .box{fill:var(--surface);stroke:var(--line)}
+.bb-cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.bb-cal>div{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 14px;display:grid;gap:3px}
+.bb-cal .d{font-family:var(--mono);font-size:11.5px;color:var(--accent);letter-spacing:.04em}
+.bb-cal b{font-size:15px}
+.bb-cal span{font-size:13px;color:var(--muted);line-height:1.4}
+.bb-cal .you{border-style:dashed;border-color:color-mix(in srgb,var(--attic) 80%,transparent)}
+.bb-chars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bb-chars>div{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:14px;display:grid;gap:6px;align-content:start}
+.bb-chars .tagid{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.bb-chars b{font-family:var(--display);font-weight:600;font-size:16px}
+.bb-chars span{font-size:13px;color:var(--muted);line-height:1.4}
+.bb-chars .art{height:170px;border-radius:10px;background:var(--ph);display:grid;place-items:center;overflow:hidden}
+.bb-chars .art img{height:230px;width:auto;max-width:none;align-self:start;margin-top:-4px}
+.bb-chars .art.qm{font-family:var(--display);font-size:46px;color:var(--muted)}
+@media (max-width:760px){.bb-chars{grid-template-columns:1fr 1fr}}
+.bb-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.bb-stats>div{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:14px}
+.bb-stats b{display:block;font-family:var(--display);font-weight:600;font-size:30px;letter-spacing:-.02em;line-height:1}
+.bb-stats span{font-size:13px;color:var(--muted)}
+@media (max-width:640px){.bb-stats{grid-template-columns:1fr 1fr}}
+.bb-dl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bb-dl a{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--surface);text-decoration:none}
+.bb-dl a:hover{border-color:var(--accent)}
+.bb-dl .ic{font-size:26px}
+.bb-dl b{display:block;font-size:16px}
+.bb-dl span{font-size:13px;color:var(--muted)}
+.bb-dl .go{font-family:var(--mono);color:var(--accent)}
+@media (max-width:640px){.bb-dl{grid-template-columns:1fr}}
+.bb-char{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 1.3fr;gap:12px;align-items:stretch}
+.bb-char figure{margin:0;border-radius:14px;border:1px solid var(--line);background:radial-gradient(circle at 50% 40%,var(--h1),var(--ph));display:grid;place-items:center;padding:14px;min-height:260px}
+.bb-char figure img{width:100%;max-width:260px;height:auto}
+.bb-char figcaption{font-size:13px;color:var(--muted);text-align:center}
+.bb-char .says{display:grid;gap:8px;align-content:center}
+.bb-char .says p{background:var(--surface);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:15px;width:fit-content;max-width:100%}
+.bb-char .says p:nth-child(even){margin-left:18px;border-radius:16px 16px 4px 16px}
+@media (max-width:760px){.bb-char{grid-template-columns:1fr 1fr}.bb-char .says{grid-column:1/-1}}
+/* ---------- end Baa Baa ---------- */
 </style>
 </head>
 <body>
@@ -1855,8 +1964,513 @@ const CASES=[
   "coverOrigin": "14% 100%"
  },
  {
-  "id": "sunflower-house",
+  "id": "demon-lord-baa-baa",
   "row": 0,
+  "sw": "wisteria",
+  "tag": "Figure + desktop app",
+  "short": "2026",
+  "eyebrow": "Physical-digital companion · NFC + BLE · Mac and Windows app",
+  "year": "2026",
+  "title": "Demon Lord Baa Baa",
+  "summary": "A tiny tsundere demon lord who lives in a light-up toy house on your wall and on your laptop screen. Look after her on the desktop, and the house light shows how she's doing from across the room.",
+  "subtitle": "A collectible figure, a 3D-printed house whose light wakes when you sit down, and a desktop pet who teases you through the workday. An NFC tag in her feet links the two worlds.",
+  "meta": [
+   [
+    "Role",
+    "Solo · character, hardware, firmware, app"
+   ],
+   [
+    "Type",
+    "Figure + light house + desktop app"
+   ],
+   [
+    "Year",
+    "2026"
+   ],
+   [
+    "Medium",
+    "3D print, PN532 NFC, XIAO ESP32-C3, WS2812B, Electron, Canvas"
+   ]
+  ],
+  "links": [
+   [
+    "Download the app",
+    "scroll:download"
+   ],
+   [
+    "Try the house light",
+    "scroll:lights"
+   ]
+  ],
+  "hero": {
+   "label": "Demon Lord Baa Baa in her light-up house, and on the laptop screen",
+   "ratio": "1086/1448",
+   "src": "baabaa/img/cover.jpg"
+  },
+  "card": "baabaa/img/cover.jpg",
+  "tldr": [
+   [
+    "The pair",
+    "A figure in a light-up house on the wall or desk, plus Baa Baa living on your screen. One NFC tag in her feet links them."
+   ],
+   [
+    "Light as status",
+    "Feed, bathe and pet her on screen. The house glows warm when she's happy, blinks orange when she's hungry, and flashes amber when a reminder is due."
+   ],
+   [
+    "Built to grow",
+    "Every figure carries its own tag, so new characters and limited editions plug into the same house."
+   ]
+  ],
+  "sections": [
+   {
+    "id": "use",
+    "h": "Baa Baa, at home",
+    "wide": true,
+    "blocks": [
+     {
+      "videos": [
+       {
+        "src": "baabaa/vid/hero-desktop.mp4",
+        "poster": "baabaa/vid/hero-desktop.jpg",
+        "label": "On the desktop: she reacts when you open a work app, and purrs when you pet her"
+       },
+       {
+        "src": "baabaa/vid/real-peek.mp4",
+        "poster": "baabaa/vid/real-peek.jpg",
+        "label": "Real footage: dragged to the screen edge, she peeks and hides"
+       }
+      ],
+      "ratio": "16/9"
+     },
+     {
+      "imgs": [
+       {
+        "src": "baabaa/img/house-closeup.jpg",
+        "label": "The house on the wall. The light wakes when you come close or sit down"
+       },
+       {
+        "src": "baabaa/img/house-wall.jpg",
+        "label": "From across the room, the light is the first thing you see"
+       }
+      ],
+      "ratio": "3/4",
+      "cols": 2
+     },
+     {
+      "html": "<div class=\"bb bb-stats\">\n<div><b>20+</b><span>interactions, from tail lifts to peeking over the screen edge</span></div>\n<div><b>11</b><span>light states, ranked by priority</span></div>\n<div><b>6</b><span>app types she reacts to: games, code, docs, chat, video, music</span></div>\n<div><b>2</b><span>platforms: Mac and Windows, in English and Chinese</span></div>\n</div>"
+     }
+    ]
+   },
+   {
+    "id": "character",
+    "h": "Meet the Demon Lord",
+    "wide": true,
+    "blocks": [
+     {
+      "p": "Baa Baa was once the ruler of the whole Demon Realm. Her magic broke, she shrank, and now she drifts around under a bunch of balloons until you catch her. She is proud, bossy and secretly clingy. Every line in the app is written in that voice."
+     },
+     {
+      "html": "<div class=\"bb bb-char\">\n<figure><img src=\"baabaa/img/char-classic.png\" alt=\"Baa Baa in her classic sheep-hood outfit\"><figcaption>Classic</figcaption></figure>\n<figure><img src=\"baabaa/img/char-mummy.png\" alt=\"Baa Baa in the mummy outfit\"><figcaption>Mummy</figcaption></figure>\n<div class=\"says\"><p>Hmph. You summoned the Demon Lord?</p><p>It's not like I wanted you to play with me!</p><p>Will you pet me? …I missed you.</p><p>Tired? You've worked hard, human.</p></div>\n</div>"
+     },
+     {
+      "videos": [
+       {
+        "src": "baabaa/vid/intro.mp4",
+        "poster": "baabaa/vid/intro.jpg",
+        "label": "First launch: the story of how you caught her, in a short visual-novel scene"
+       }
+      ],
+      "ratio": "16/9"
+     }
+    ]
+   },
+   {
+    "id": "desktop",
+    "h": "Everything she does on your desktop",
+    "wide": true,
+    "blocks": [
+     {
+      "h3": "Look after her"
+     },
+     {
+      "videos": [
+       {
+        "src": "baabaa/vid/feed.mp4",
+        "poster": "baabaa/vid/feed.jpg",
+        "label": "Snack"
+       },
+       {
+        "src": "baabaa/vid/bath.mp4",
+        "poster": "baabaa/vid/bath.jpg",
+        "label": "Bath, with a towel"
+       },
+       {
+        "src": "baabaa/vid/sleep.mp4",
+        "poster": "baabaa/vid/sleep.jpg",
+        "label": "Bedtime"
+       }
+      ],
+      "ratio": "1/1",
+      "narrow": true
+     },
+     {
+      "h3": "Play with her"
+     },
+     {
+      "videos": [
+       {
+        "src": "baabaa/vid/tail-lift.mp4",
+        "poster": "baabaa/vid/tail-lift.jpg",
+        "label": "Grab her tail and she dangles, furious"
+       },
+       {
+        "src": "baabaa/vid/poke-pet.mp4",
+        "poster": "baabaa/vid/poke-pet.jpg",
+        "label": "Poke her horns and cheeks, rub her head"
+       },
+       {
+        "src": "baabaa/vid/whip.mp4",
+        "poster": "baabaa/vid/whip.jpg",
+        "label": "Whip crack"
+       },
+       {
+        "src": "baabaa/vid/whipped.mp4",
+        "poster": "baabaa/vid/whipped.jpg",
+        "label": "…and the payback"
+       },
+       {
+        "src": "baabaa/vid/outfit-mummy.mp4",
+        "poster": "baabaa/vid/outfit-mummy.jpg",
+        "label": "Mummy outfit: tug the loose bandage"
+       },
+       {
+        "src": "baabaa/vid/eyes.mp4",
+        "poster": "baabaa/vid/eyes.jpg",
+        "label": "Her eyes follow your cursor"
+       }
+      ],
+      "ratio": "1/1",
+      "narrow": true
+     },
+     {
+      "videos": [
+       {
+        "src": "baabaa/vid/menu.mp4",
+        "poster": "baabaa/vid/menu.jpg",
+        "label": "Right-click: stats, care, outfits, notes"
+       },
+       {
+        "src": "baabaa/vid/balloon.mp4",
+        "poster": "baabaa/vid/balloon.jpg",
+        "label": "Balloon ride"
+       }
+      ],
+      "ratio": "4/5",
+      "maxw": 760
+     },
+     {
+      "videos": [
+       {
+        "src": "baabaa/vid/throw.mp4",
+        "poster": "baabaa/vid/throw.jpg",
+        "label": "Fling her across the screen and she bounces"
+       },
+       {
+        "src": "baabaa/vid/real-drag.mp4",
+        "poster": "baabaa/vid/real-drag.jpg",
+        "label": "Real footage on my laptop"
+       }
+      ],
+      "ratio": "16/9"
+     },
+     {
+      "h3": "Hide and seek"
+     },
+     {
+      "videos": [
+       {
+        "src": "baabaa/vid/peek.mp4",
+        "poster": "baabaa/vid/peek.jpg",
+        "label": "Drag her to the bottom edge: only her head and hands show"
+       },
+       {
+        "src": "baabaa/vid/peek-side.mp4",
+        "poster": "baabaa/vid/peek-side.jpg",
+        "label": "Or to the side, peeking in"
+       }
+      ],
+      "ratio": "1/1",
+      "maxw": 760
+     },
+     {
+      "h3": "She knows what you're doing"
+     },
+     {
+      "p": "She glances at which apps are open. Start a game and she cracks the whip; open your code editor and she wishes you luck in her own way. After 90 minutes of work, she softens."
+     },
+     {
+      "videos": [
+       {
+        "src": "baabaa/vid/app-watch.mp4",
+        "poster": "baabaa/vid/app-watch.jpg",
+        "label": "Opening a game: “Gaming again? Ready to lose?”"
+       }
+      ],
+      "ratio": "16/9"
+     }
+    ]
+   },
+   {
+    "id": "companion",
+    "h": "A companion that remembers",
+    "wide": true,
+    "blocks": [
+     {
+      "p": "She isn't only cute. She keeps your notes, rings your alarms, counts your check-in streak and remembers birthdays, and the house on the wall blinks amber whenever she's reminding you of something."
+     },
+     {
+      "videos": [
+       {
+        "src": "baabaa/vid/notes-alarm.mp4",
+        "poster": "baabaa/vid/notes-alarm.jpg",
+        "label": "Notes & alarms: pin a note, set a time, she calls you when it's due"
+       }
+      ],
+      "ratio": "4/5",
+      "maxw": 420
+     },
+     {
+      "videos": [
+       {
+        "src": "baabaa/vid/miss-you.mp4",
+        "poster": "baabaa/vid/miss-you.jpg",
+        "label": "Ignored for 30 minutes, she asks for a head pat"
+       },
+       {
+        "src": "baabaa/vid/checkin.mp4",
+        "poster": "baabaa/vid/checkin.jpg",
+        "label": "Daily check-in streaks, with milestones at 7, 30 and 100 days"
+       },
+       {
+        "src": "baabaa/vid/birthday.mp4",
+        "poster": "baabaa/vid/birthday.jpg",
+        "label": "Your birthday, on the date you set"
+       },
+       {
+        "src": "baabaa/vid/demon-lord-day.mp4",
+        "poster": "baabaa/vid/demon-lord-day.jpg",
+        "label": "Her birthday: Demon Lord Day, Dec 30–31"
+       }
+      ],
+      "ratio": "1/1",
+      "narrow": true
+     },
+     {
+      "html": "<div class=\"bb bb-cal\">\n<div class=\"you\"><span class=\"d\">YOUR DAY · YOU PICK IT</span><b>Your birthday</b><span>Set it in the menu. She sings, there's cake, and every snack that day is cake.</span></div>\n<div><span class=\"d\">DEC 30 – 31 · FIXED</span><b>Demon Lord Day</b><span>A two-day festival with a crown. On day two she shares a secret.</span></div>\n<div><span class=\"d\">JAN 1 · LUNAR NEW YEAR</span><b>New Year</b><span>Confetti, and a red envelope she claims not to want.</span></div>\n<div><span class=\"d\">FEB 14</span><b>Valentine's</b><span>Floating hearts. Snacks turn into heart chocolate.</span></div>\n<div><span class=\"d\">OCT 25 – 31</span><b>Halloween week</b><span>Bats circle her. On the 31st it's \"her\" holiday.</span></div>\n<div><span class=\"d\">DEC 20 – 26</span><b>Christmas</b><span>Snow falls around her all week.</span></div>\n</div>"
+     },
+     {
+      "videos": [
+       {
+        "src": "baabaa/vid/holidays.mp4",
+        "poster": "baabaa/vid/holidays.jpg",
+        "label": "Built-in holiday specials: snow, bats, confetti, hearts"
+       }
+      ],
+      "ratio": "1/1",
+      "maxw": 520
+     },
+     {
+      "cards": [
+       [
+        "Water and stretch",
+        "Hourly water nudges and a stretch call every 90 minutes, only while you're actually at the computer."
+       ],
+       [
+        "Long work sessions",
+        "After 90 minutes in work apps: “Tired? You've worked hard, human.”"
+       ],
+       [
+        "Moods that drift",
+        "Hunger, cleanliness, energy and mood change slowly through the day and show up in her face, her lines and the house light."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "house",
+    "h": "The house",
+    "wide": true,
+    "blocks": [
+     {
+      "p": "The house is 3D printed in red and white, like a tiny circus booth. A proximity-sensor light under the awning wakes up when you walk over or sit down at your desk. It stands on a desk or hangs on the wall."
+     },
+     {
+      "steps": [
+       [
+        "Place her",
+        "Put Baa Baa on the floor of the house. The NFC tag in her feet tells the house who she is."
+       ],
+       [
+        "Sit down",
+        "The proximity light fades up and her laptop self wakes and says hello."
+       ],
+       [
+        "Glance over",
+        "The LED ring shows her mood. If it's orange, she's hungry; amber means a reminder is due."
+       ],
+       [
+        "Take her with you",
+        "Lift her off and the desktop pet goes quiet until she's home again."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "iteration",
+    "h": "How the hardware got here",
+    "wide": true,
+    "blocks": [
+     {
+      "html": "<div class=\"bb bb-flow\" style=\"--n:4\">\n<div class=\"no\"><span class=\"k\">v1 · Hall sensor</span><b>Magnet in the figure</b><span class=\"x\">A Hall sensor in the base felt the magnet in her feet. It worked, but it could only say \"someone is here\", never who.</span></div>\n<div><span class=\"k\">v2 · NFC sticker</span><b>A tag in her feet</b><span class=\"x\">An NTAG213 sticker under each figure gives it an ID. Future characters and limited editions get their own tag, so the house knows exactly who came home.</span></div>\n<div class=\"no\"><span class=\"k\">v3 · USB NFC reader</span><b>Too big for the base</b><span class=\"x\">A desktop USB reader proved the idea, but it was bigger than the house and tied it to a cable.</span></div>\n<div class=\"yes\"><span class=\"k\">v4 · Final</span><b>PN532 + XIAO ESP32-C3</b><span class=\"x\">A coin-sized controller with built-in BLE, a PN532 reader under the floor, a programmable LED ring, a LiPo battery, and a reprinted shell to fit all of it.</span></div>\n</div>"
+     },
+     {
+      "p": "Moving from a magnet to NFC changed what the product could be: a sensor that only knows “someone is here” became a reader that knows exactly which character came home, the basis for a whole line of figures."
+     }
+    ]
+   },
+   {
+    "id": "architecture",
+    "h": "System architecture",
+    "wide": true,
+    "blocks": [
+     {
+      "p": "The app stays the brain. The house only needs a small hardware bridge, and the two talk in short text commands."
+     },
+     {
+      "html": "<div class=\"bb bb-arch\">\n<div class=\"bb-node\"><b>Desktop app</b><span>Baa Baa, her stats and moods</span><div class=\"sub\"><i>Electron</i><i>Canvas</i><i>JSON</i></div></div>\n<div class=\"bb-link\">Serial<br>or BLE</div>\n<div class=\"bb-node\"><b>ESP32 controller</b><span>XIAO ESP32-C3 in the base</span><div class=\"sub\"><i>NimBLE</i><i>USB serial</i></div></div>\n<div class=\"bb-link\">I2C ·<br>GPIO</div>\n<div class=\"bb-node\"><b>Sensor + light</b><span>Who's home, how she feels</span><div class=\"sub\"><i>PN532 NFC</i><i>WS2812B ring</i></div></div>\n</div>"
+     },
+     {
+      "html": "<table class=\"bb bb-table\"><thead><tr><th>Command</th><th>Sent when</th><th>The house does</th></tr></thead><tbody>\n<tr><td><code>CONNECTED</code></td><td>The app finds the house</td><td>Cyan short flash</td></tr>\n<tr><td><code>CAT_HOME</code></td><td>Baa Baa is placed on the NFC pad</td><td>Light comes on, app greets her</td></tr>\n<tr><td><code>CAT_AWAY</code></td><td>She's lifted off the pad</td><td>Light off, the desktop pet goes quiet</td></tr>\n<tr><td><code>WAKE_UP</code></td><td>You sit down (proximity sensor)</td><td>Light fades up, she says good morning</td></tr>\n<tr class=\"new\"><td><code>REMINDER</code><span class=\"bb-tag\">new</span></td><td>A note alarm, water or stretch nudge fires in the app</td><td>Amber double blink, then back to her mood</td></tr>\n</tbody></table>"
+     },
+     {
+      "html": "<table class=\"bb bb-table\"><thead><tr><th>Product function</th><th>Technology</th></tr></thead><tbody>\n<tr><td>Know which figure it is</td><td>NFC tag + NFC reader</td></tr>\n<tr><td>Notice her coming home or leaving</td><td>NFC polling</td></tr>\n<tr><td>Hunger, hygiene and mood in light</td><td>RGB LED</td></tr>\n<tr><td>Brightness, breathing, blinking</td><td>Programmable LED control</td></tr>\n<tr><td>Reminders on the wall</td><td>BLE event → LED pattern</td></tr>\n<tr><td>Two-way wireless link to the laptop</td><td>Bluetooth Low Energy</td></tr>\n<tr><td>Wired link and firmware updates</td><td>USB serial</td></tr>\n<tr><td>Hardware logic</td><td>ESP32-C3</td></tr>\n<tr><td>Runs without a cable</td><td>LiPo battery, USB-C charging</td></tr>\n<tr><td>Her growth, notes and streaks</td><td>Desktop app + local storage</td></tr>\n</tbody></table>"
+     }
+    ]
+   },
+   {
+    "id": "lights",
+    "h": "A light language",
+    "wide": true,
+    "blocks": [
+     {
+      "p": "Hunger, hygiene and mood live in the app; the house turns them into light. Only one light can show at a time, so states are ranked."
+     },
+     {
+      "html": "<table class=\"bb bb-table\"><thead><tr><th>Her state</th><th>Colour</th><th>Behaviour</th><th>LED code</th></tr></thead><tbody><tr><td><span class=\"led steady\" style=\"--c:#FFC46C\"></span>Doing fine</td><td>Warm yellow</td><td>Steady</td><td><code>WARM_STEADY</code></td></tr><tr><td><span class=\"led breathe\" style=\"--c:#FF78B4\"></span>Very happy</td><td>Pink</td><td>Slow breathing</td><td><code>PINK_BREATHE</code></td></tr><tr><td><span class=\"led blink\" style=\"--c:#FF8C28\"></span>Hungry</td><td>Orange</td><td>Slow blink</td><td><code>ORANGE_BLINK_SLOW</code></td></tr><tr><td><span class=\"led pulse\" style=\"--c:#FF2828\"></span>Starving</td><td>Red</td><td>Fast pulse</td><td><code>RED_PULSE</code></td></tr><tr><td><span class=\"led periodic\" style=\"--c:#46DC78\"></span>Needs a bath</td><td>Green</td><td>Periodic blink</td><td><code>GREEN_BLINK</code></td></tr><tr><td><span class=\"led dim\" style=\"--c:#4678FF\"></span>Feeling low</td><td>Blue</td><td>Dim breathing</td><td><code>BLUE_BREATHE_DIM</code></td></tr><tr><td><span class=\"led irregular\" style=\"--c:#E628DC\"></span>Angry</td><td>Magenta</td><td>Irregular pulse</td><td><code>MAGENTA_IRREGULAR</code></td></tr><tr><td><span class=\"led fade\" style=\"--c:#FFD6A0\"></span>Asleep</td><td>Warm white</td><td>Fades out</td><td><code>WARM_FADE_OUT</code></td></tr><tr><td><span class=\"led flash\" style=\"--c:#3CE6FF\"></span>Laptop connected</td><td>Cyan</td><td>Short flash</td><td><code>CYAN_FLASH</code></td></tr><tr><td><span class=\"led interval\" style=\"--c:#FF3232\"></span>Low battery</td><td>Red</td><td>Blink on an interval</td><td><code>RED_INTERVAL</code></td></tr><tr class=\"new\"><td><span class=\"led double\" style=\"--c:#FFB000\"></span>Reminder<span class=\"bb-tag\">new</span></td><td>Amber</td><td>Double blink ×3</td><td><code>AMBER_DOUBLE_BLINK</code></td></tr></tbody></table>"
+     },
+     {
+      "html": "<div class=\"bb bb-prio\">\n<div><span class=\"n\">01</span><span><b>Events</b> <small>· reminder, laptop connected</small></span><span class=\"led double\" style=\"--c:#FFB000\"></span></div>\n<div><span class=\"n\">02</span><span><b>Asleep / away</b> <small>· bedtime, or she's off the pad</small></span><span class=\"led fade\" style=\"--c:#FFD6A0\"></span></div>\n<div><span class=\"n\">03</span><span><b>Severe hunger</b> <small>· hunger ≥ 80</small></span><span class=\"led pulse\" style=\"--c:#FF2828\"></span></div>\n<div><span class=\"n\">04</span><span><b>Cleaning reminder</b> <small>· hygiene ≤ 30</small></span><span class=\"led periodic\" style=\"--c:#46DC78\"></span></div>\n<div><span class=\"n\">05</span><span><b>Normal hunger, then mood</b> <small>· hungry → angry → low</small></span><span class=\"led blink\" style=\"--c:#FF8C28\"></span></div>\n<div><span class=\"n\">06</span><span><b>All good</b> <small>· warm, or pink when she's spoiled</small></span><span class=\"led breathe\" style=\"--c:#FF78B4\"></span></div>\n</div>"
+     },
+     {
+      "embed": {
+       "src": "baabaa/lights/",
+       "h": 820,
+       "label": "Baa Baa Home light prototype"
+      }
+     },
+     {
+      "p": "Drag the sliders or tap Feed, Bath, Pet and Reminder. The light and the BLE packet update live, with the same priority rules as the firmware."
+     }
+    ]
+   },
+   {
+    "id": "protocol",
+    "h": "BLE protocol",
+    "wide": true,
+    "blocks": [
+     {
+      "p": "The XIAO ESP32-C3 has BLE 5.0 built in, so no extra Bluetooth module is needed. Both sides speak small JSON packets over a GATT service."
+     },
+     {
+      "html": "<div class=\"bb bb-code\">\n<pre><span class=\"d\">Laptop → house · state + light</span>{\n  <span class=\"k\">\"hunger\"</span>: <span class=\"n\">85</span>,\n  <span class=\"k\">\"hygiene\"</span>: <span class=\"n\">90</span>,\n  <span class=\"k\">\"mood\"</span>: <span class=\"n\">60</span>,\n  <span class=\"k\">\"led\"</span>: <span class=\"s\">\"RED_PULSE\"</span>\n}</pre>\n<div class=\"mid\">BLE GATT<br>two-way</div>\n<pre><span class=\"d\">House → laptop · NFC + device</span>{\n  <span class=\"k\">\"event\"</span>: <span class=\"s\">\"TAG_DETECTED\"</span>,\n  <span class=\"k\">\"uid\"</span>: <span class=\"s\">\"04A132BC198001\"</span>,\n  <span class=\"k\">\"present\"</span>: <span class=\"b\">true</span>,\n  <span class=\"k\">\"battery\"</span>: <span class=\"n\">76</span>\n}</pre>\n</div>\n<div class=\"bb bb-code\" style=\"margin-top:10px;grid-template-columns:1fr\">\n<pre><span class=\"d\">Laptop → house · reminder event (new)</span>{\n  <span class=\"k\">\"event\"</span>: <span class=\"s\">\"REMINDER\"</span>,\n  <span class=\"k\">\"text\"</span>: <span class=\"s\">\"Stand-up meeting\"</span>,\n  <span class=\"k\">\"time\"</span>: <span class=\"s\">\"10:00\"</span>,\n  <span class=\"k\">\"led\"</span>: <span class=\"s\">\"AMBER_DOUBLE_BLINK\"</span>\n}</pre>\n</div>"
+     }
+    ]
+   },
+   {
+    "id": "bom",
+    "h": "Bill of materials and wiring",
+    "wide": true,
+    "blocks": [
+     {
+      "html": "<div class=\"bb bb-bom\"><figure><div class=\"im\"><img src=\"baabaa/img/bom-01-xiao-esp32c3.jpg\" alt=\"Seeed Studio XIAO ESP32-C3\" loading=\"lazy\"></div><figcaption><span class=\"no\">01</span><b>Seeed Studio XIAO ESP32-C3</b><span>Main board × 1 · 21 × 17.8 mm, BLE built in, USB-C, LiPo charging</span><span class=\"c\">$5–10</span></figcaption></figure><figure><div class=\"im\"><img src=\"baabaa/img/bom-02-pn532.jpg\" alt=\"PN532 NFC reader\" loading=\"lazy\"></div><figcaption><span class=\"no\">02</span><b>PN532 NFC reader</b><span>Under the floor, reads the tag in her feet over I2C</span><span class=\"c\">$8–15</span></figcaption></figure><figure><div class=\"im\"><img src=\"baabaa/img/bom-03-ntag213.jpg\" alt=\"NTAG213 NFC sticker\" loading=\"lazy\"></div><figcaption><span class=\"no\">03</span><b>NTAG213 NFC sticker</b><span>One per figure, no battery or wire</span><span class=\"c\">$0.2–1</span></figcaption></figure><figure><div class=\"im\"><img src=\"baabaa/img/bom-04-ws2812b-ring.jpg\" alt=\"WS2812B LED ring\" loading=\"lazy\"></div><figcaption><span class=\"no\">04</span><b>WS2812B LED ring</b><span>Addressable RGB, colour, brightness and breathing</span><span class=\"c\">$2–5</span></figcaption></figure><figure><div class=\"im\"><img src=\"baabaa/img/bom-05-lipo.jpg\" alt=\"3.7 V LiPo battery\" loading=\"lazy\"></div><figcaption><span class=\"no\">05</span><b>3.7 V LiPo battery</b><span>500–1000 mAh with protection circuit</span><span class=\"c\">$5–10</span></figcaption></figure><figure><div class=\"im\"><img src=\"baabaa/img/bom-06-switch.jpg\" alt=\"Mini power switch\" loading=\"lazy\"></div><figcaption><span class=\"no\">06</span><b>Mini power switch</b><span>Cuts the battery for storage and shipping</span><span class=\"c\">$1–2</span></figcaption></figure><figure><div class=\"im\"><img src=\"baabaa/img/bom-07-usbc.jpg\" alt=\"USB-C data cable\" loading=\"lazy\"></div><figcaption><span class=\"no\">07</span><b>USB-C data cable</b><span>Charging, wired power and firmware flashing</span><span class=\"c\">included</span></figcaption></figure></div><div class=\"bb bb-total\"><span>Electronics per house</span><span>≈ $21–43</span></div>"
+     },
+     {
+      "html": "<div class=\"bb bb-wire\"><svg viewBox=\"0 0 760 330\" role=\"img\" aria-label=\"Wiring: the XIAO ESP32-C3 connects to the PN532 over I2C, drives the LED ring from a GPIO pin, and runs on a LiPo battery through a switch\">\n<defs><marker id=\"bbA\" viewBox=\"0 0 8 8\" refX=\"7\" refY=\"4\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L8 4L0 8z\" fill=\"#98C1E9\"/></marker></defs>\n<rect class=\"box\" x=\"290\" y=\"95\" width=\"180\" height=\"140\" rx=\"16\"/>\n<text x=\"380\" y=\"130\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"600\">XIAO ESP32-C3</text>\n<text x=\"380\" y=\"150\" text-anchor=\"middle\" font-size=\"11\" class=\"mut\">BLE 5.0 · USB-C</text>\n<g font-size=\"11\"><text x=\"300\" y=\"182\">SDA/SCL</text><text x=\"300\" y=\"200\">3V3 · GND</text><text x=\"460\" y=\"182\" text-anchor=\"end\">GPIO</text><text x=\"460\" y=\"200\" text-anchor=\"end\">BAT+/BAT−</text></g>\n<rect class=\"box\" x=\"20\" y=\"60\" width=\"190\" height=\"80\" rx=\"14\"/><text x=\"115\" y=\"95\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\">PN532 NFC</text><text x=\"115\" y=\"115\" text-anchor=\"middle\" font-size=\"11\" class=\"mut\">I2C · reads NTAG213</text>\n<rect class=\"box\" x=\"20\" y=\"200\" width=\"190\" height=\"80\" rx=\"14\"/><text x=\"115\" y=\"235\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\">NTAG213 sticker</text><text x=\"115\" y=\"255\" text-anchor=\"middle\" font-size=\"11\" class=\"mut\">in her feet</text>\n<rect class=\"box\" x=\"550\" y=\"40\" width=\"190\" height=\"80\" rx=\"14\"/><text x=\"645\" y=\"75\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\">WS2812B ring</text><text x=\"645\" y=\"95\" text-anchor=\"middle\" font-size=\"11\" class=\"mut\">8 × RGB · data in</text>\n<rect class=\"box\" x=\"550\" y=\"150\" width=\"190\" height=\"80\" rx=\"14\"/><text x=\"645\" y=\"185\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\">3.7 V LiPo</text><text x=\"645\" y=\"205\" text-anchor=\"middle\" font-size=\"11\" class=\"mut\">via mini switch</text>\n<rect class=\"box\" x=\"550\" y=\"255\" width=\"190\" height=\"60\" rx=\"14\"/><text x=\"645\" y=\"290\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\">Laptop · BLE / USB</text>\n<g stroke=\"#98C1E9\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#bbA)\">\n<path d=\"M290 178 C250 178 250 100 212 100\"/><path d=\"M210 260 L210 260\"/><path d=\"M115 198 L115 142\" stroke-dasharray=\"4 4\"/>\n<path d=\"M470 178 C510 178 510 80 548 80\"/><path d=\"M548 190 C510 190 510 196 472 196\"/><path d=\"M470 225 C510 225 510 285 548 285\"/></g>\n<g font-size=\"10.5\" class=\"mut\"><text x=\"225\" y=\"125\">I2C + power</text><text x=\"122\" y=\"174\">13.56 MHz</text><text x=\"490\" y=\"110\">data</text><text x=\"492\" y=\"182\">power</text><text x=\"488\" y=\"262\">BLE</text></g>\n</svg></div>"
+     }
+    ]
+   },
+   {
+    "id": "stack",
+    "h": "Tech stack",
+    "wide": true,
+    "blocks": [
+     {
+      "html": "<table class=\"bb bb-table\"><thead><tr><th>Layer</th><th>Tools</th></tr></thead><tbody><tr><td>ESP32 firmware</td><td>Arduino IDE / PlatformIO, C/C++</td></tr><tr><td>NFC driver</td><td>Adafruit PN532</td></tr><tr><td>LED control</td><td>FastLED / Adafruit NeoPixel</td></tr><tr><td>Bluetooth</td><td>NimBLE-Arduino (ESP32 BLE)</td></tr><tr><td>Wired link</td><td>USB serial</td></tr><tr><td>Desktop app</td><td>Electron, Canvas rig animation, Web Bluetooth</td></tr><tr><td>Python bridge (prototype)</td><td>Bleak</td></tr><tr><td>Character data</td><td>JSON / SQLite, local only</td></tr><tr><td>House shell</td><td>Blender / Fusion 360, 3D printed</td></tr><tr><td>Custom board (next)</td><td>KiCad / EasyEDA</td></tr></tbody></table>"
+     }
+    ]
+   },
+   {
+    "id": "platform",
+    "h": "One house, many characters",
+    "wide": true,
+    "blocks": [
+     {
+      "p": "Because the house reads an ID instead of a magnet, every figure can carry its own story. Each tag loads its own pet, outfits and script, and a collectible figure becomes a key to digital content."
+     },
+     {
+      "html": "<div class=\"bb bb-chars\">\n<div><div class=\"art\"><img src=\"baabaa/img/char-classic.png\" alt=\"Classic Baa Baa\"></div><span class=\"tagid\">TAG 04A1…01</span><b>Baa Baa</b><span>The everyday edition. Classic outfit and lines.</span></div>\n<div><div class=\"art\"><img src=\"baabaa/img/char-mummy.png\" alt=\"Mummy Baa Baa\"></div><span class=\"tagid\">TAG 04A1…02</span><b>Demon Lord edition</b><span>Unlocks the mummy outfit and the bandage tug.</span></div>\n<div><div class=\"art qm\">❄</div><span class=\"tagid\">TAG 04A1…03</span><b>Christmas limited</b><span>Snow all year and a holiday script.</span></div>\n<div><div class=\"art qm\">?</div><span class=\"tagid\">TAG ????</span><b>Hidden edition</b><span>A secret figure. Only the tag knows who she is.</span></div>\n</div>"
+     }
+    ]
+   },
+   {
+    "id": "download",
+    "h": "Try the app",
+    "wide": true,
+    "blocks": [
+     {
+      "html": "<div class=\"bb bb-dl\">\n<a href=\"https://github.com/didiisliuzhihan/creative-design/releases/download/baabaa-v1.0.0/DemonLordBaaBaa-1.0.0-Mac.dmg\" download><span class=\"ic\">⌘</span><span><b>macOS</b><span>Universal (Apple silicon + Intel) · dmg · 174 MB</span></span><span class=\"go\">↓</span></a>\n<a href=\"https://github.com/didiisliuzhihan/creative-design/releases/download/baabaa-v1.0.0/DemonLordBaaBaa-1.0.0-Windows.zip\" download><span class=\"ic\">⊞</span><span><b>Windows 10 / 11</b><span>64-bit · portable zip · 107 MB</span></span><span class=\"go\">↓</span></a>\n</div>"
+     },
+     {
+      "p": "English build. The app is unsigned: on a Mac, right-click it and choose Open the first time; on Windows, choose More info, then Run anyway. Right-click Baa Baa for everything else, including notes, your birthday and language."
+     }
+    ]
+   }
+  ],
+  "fit": [
+   "Character & IP design",
+   "Physical computing",
+   "Desktop app",
+   "Interaction design",
+   "3D printing"
+  ],
+  "line": "NFC · BLE · desktop pet",
+  "immersive": {
+   "label": "Baa Baa Home light prototype",
+   "cta": "Play with the house light",
+   "note": "The interactive light prototype. Drag hunger, hygiene and mood, tap Feed, Bath, Pet or Reminder, and lift her off the NFC pad.",
+   "url": "baabaa/lights/",
+   "poster": "baabaa/img/lights-poster.jpg"
+  },
+  "cover": "baabaa/img/cover-wide.jpg",
+  "coverPos": "62% 45%",
+  "coverText": "topleft"
+ },
+ {
+  "id": "sunflower-house",
+  "row": 1,
   "sw": "rainy",
   "tag": "Toy house kit + electronics",
   "short": "2026",
@@ -3619,6 +4233,8 @@ function block(b){
   if(b.h3) return `<h3 class="sub">${fmt(b.h3)}</h3>`;
   if(b.imgs) return `<div class="imgs${b.narrow?" narrowset":""}" style="${b.ratio?`--ar:${b.ratio};`:""}${b.cols?`grid-template-columns:repeat(${b.cols},minmax(0,1fr));`:`grid-template-columns:repeat(${Math.min(b.imgs.length,3)},minmax(0,1fr));`}">${b.imgs.map(i=>`<figure><img src="${esc(i.src)}" alt="${esc(i.label)}" loading="lazy"><figcaption>${fmt(i.label)}</figcaption></figure>`).join("")}</div>`;
   if(b.videos) return `<div class="vids${b.narrow?" narrowset":""}" style="${b.ratio?`--ar:${b.ratio};`:""}${b.videos.length===1?"grid-template-columns:1fr;":""}${b.maxw?`max-width:${b.maxw}px;margin-inline:auto;width:100%;`:""}">${b.videos.map(v=>`<figure><video src="${esc(v.src)}" poster="${esc(v.poster)}" muted loop playsinline autoplay preload="metadata"></video><figcaption>${fmt(v.label)}</figcaption></figure>`).join("")}</div>`;
+  if(b.html) return b.html;
+  if(b.embed) return `<div class="embed"><iframe src="${esc(b.embed.src)}" title="${esc(b.embed.label)}" loading="lazy" style="--h:${b.embed.h||760}px" data-embed></iframe></div><p class="embed-note"><a href="${esc(b.embed.src)}" target="_blank" rel="noopener">Open it full screen ↗</a></p>`;
   if(b.yt) return ytHTML(b);
   if(b.steps) return `<div class="steps">${b.steps.map(s=>`<div><b>${fmt(s[0])}</b><span>${fmt(s[1])}</span></div>`).join("")}</div>`;
   if(b.press) return `<div class="press">${b.press.map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="mono">${esc(p.outlet)} · ${esc(p.date)}</span><b>${esc(p.title)}</b>${p.quote?`<q>${esc(p.quote)}</q>`:""}<span class="go">Read on ${esc(p.outlet)} ↗</span></a>`).join("")}</div>`;
@@ -3626,6 +4242,8 @@ function block(b){
   if(b.cards) return `<div class="cards${b.cards.length===4?" c2":""}">${b.cards.map(s=>`<div><b>${fmt(s[0])}</b><span>${fmt(s[1])}</span></div>`).join("")}</div>`;
   return "";
 }
+/* Embedded prototypes report their own height */
+addEventListener("message",e=>{ const h=e.data&&e.data.baabaaHeight; if(!h) return; document.querySelectorAll("iframe[data-embed]").forEach(f=>{ if(f.contentWindow===e.source) f.style.setProperty("--h",Math.ceil(h)+"px"); }); });
 function wireYT(root){
   root.querySelectorAll(".ytb").forEach(btn=>btn.addEventListener("click",()=>{
     const fr=document.createElement("iframe");
