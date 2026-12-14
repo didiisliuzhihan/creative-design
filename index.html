@@ -520,23 +520,24 @@ figcaption{font-size:13.5px;color:var(--muted);margin-top:10px}
 .bb-three>div{border-top:1px solid var(--line);padding-top:14px}
 .bb-three p{margin:6px 0 0;font-size:15px;line-height:1.6}
 @media (max-width:760px){.bb-duo,.bb-three{grid-template-columns:1fr}}
-
-/* 封面：标题收窄放右侧空墙，不压小屋 */
-.case-cover.tr[data-case="demon-lord-baa-baa"] .cc-text{max-width:min(410px,100%);margin-left:auto!important}
-.case-cover.tr[data-case="demon-lord-baa-baa"] .cc-text h1{font-size:clamp(38px,4.2vw,62px)}
-@media (max-width:760px){.case-cover.tr[data-case="demon-lord-baa-baa"] .cc-text{max-width:100%;margin-left:0!important}}
-/* 封面：平板/窄窗改为上图下文，标题不压人偶 */
-@media (max-width:1180px){
-.case-cover.tr[data-case="demon-lord-baa-baa"]{--H:clamp(300px,52vw,560px);height:auto;min-height:0}
-.case-cover.tr[data-case="demon-lord-baa-baa"]>img{height:var(--H);bottom:auto;object-position:0% 50%}
-.case-cover.tr[data-case="demon-lord-baa-baa"]::before{background:linear-gradient(180deg,rgba(9,11,15,0) 0,rgba(9,11,15,0) calc(var(--H) - 170px),rgba(9,11,15,.75) calc(var(--H) - 50px),#0E1116 var(--H),#0E1116 100%)}
-.case-cover.tr[data-case="demon-lord-baa-baa"] .cc-in{position:relative;inset:auto;justify-content:flex-start;gap:0}
-.case-cover.tr[data-case="demon-lord-baa-baa"] .cc-text{margin:calc(var(--H) - 120px) 0 0!important;max-width:680px}
-.case-cover.tr[data-case="demon-lord-baa-baa"] .cc-text h1{font-size:clamp(32px,5vw,52px)}
-}
-@media (max-width:560px){
-.case-cover.tr[data-case="demon-lord-baa-baa"]{--H:86vw}
-.case-cover.tr[data-case="demon-lord-baa-baa"] .cc-text{margin-top:calc(var(--H) - 80px)!important}
+/* 封面 v3：海报完整显示，标题和简介放在海报下方的“桌面”上，
+   左栏标题对齐实体小屋，右栏简介对齐屏幕里的桌宠；用小屋的暖光和雨棚红白条呼应海报 */
+.case-cover[data-case="demon-lord-baa-baa"]{height:auto;min-height:0;container-type:inline-size;background:#0E1116}
+.case-cover[data-case="demon-lord-baa-baa"]>img{position:relative;inset:auto;display:block;height:auto;aspect-ratio:1916/821;object-position:50% 50%;z-index:-2}
+.case-cover[data-case="demon-lord-baa-baa"]::before{background:linear-gradient(180deg,rgba(14,17,22,0) 0,rgba(14,17,22,0) calc(100cqw/2.334 - 46px),#0E1116 calc(100cqw/2.334),#0E1116 100%),radial-gradient(60% 46% at 31% calc(100cqw/2.334 + 40px),rgba(255,176,96,.13),rgba(255,176,96,0) 70%)}
+.case-cover[data-case="demon-lord-baa-baa"] .cc-in{position:static;padding:0}
+.case-cover[data-case="demon-lord-baa-baa"] .back{position:absolute;top:clamp(16px,2.6vw,28px);left:clamp(16px,2.6vw,28px)}
+.case-cover[data-case="demon-lord-baa-baa"] .cc-text{max-width:none!important;margin:0!important;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);column-gap:clamp(28px,5cqw,72px);align-items:end;padding:clamp(4px,1cqw,14px) clamp(22px,4.4cqw,56px) clamp(26px,4cqw,48px)}
+.case-cover[data-case="demon-lord-baa-baa"] .cc-text .eyebrow{grid-column:1;color:#F3B577;display:flex;align-items:center;gap:10px}
+.case-cover[data-case="demon-lord-baa-baa"] .cc-text .eyebrow .dot{display:none}
+.case-cover[data-case="demon-lord-baa-baa"] .cc-text .eyebrow::before{content:"";flex:none;width:30px;height:7px;border-radius:2px;background:repeating-linear-gradient(90deg,#E5443B 0 5px,#F4EADF 5px 10px);box-shadow:0 0 14px rgba(255,170,90,.35)}
+.case-cover[data-case="demon-lord-baa-baa"] .cc-text h1{grid-column:1;font-size:clamp(38px,5.4cqw,72px);margin-bottom:0}
+.case-cover[data-case="demon-lord-baa-baa"] .cc-text .subtitle{grid-column:2;grid-row:1/span 2;align-self:end;margin:0;max-width:56ch;color:rgba(255,255,255,.78)}
+@media (max-width:760px){
+.case-cover[data-case="demon-lord-baa-baa"] .cc-text{grid-template-columns:1fr;row-gap:0}
+.case-cover[data-case="demon-lord-baa-baa"] .cc-text .subtitle{grid-column:1;grid-row:auto;margin-top:14px}
+.case-cover[data-case="demon-lord-baa-baa"]>img{aspect-ratio:4/3;object-position:44% 50%}
+.case-cover[data-case="demon-lord-baa-baa"]::before{background:linear-gradient(180deg,rgba(14,17,22,0) 0,rgba(14,17,22,0) calc(75cqw - 60px),#0E1116 75cqw,#0E1116 100%)}
 }
 /* ---------- end Baa Baa ---------- */
 </style>
@@ -2042,13 +2043,13 @@ const CASES=[
    ]
   ],
   "hero": {
-   "label": "Baa Baa's display house beside a monitor, with the desktop pet peeking from the screen",
-   "ratio": "2700/944",
-   "src": "baabaa/img/cover-wide.jpg"
+   "label": "Baa Baa's display house on a desk beside a laptop, with the desktop pet floating on the screen",
+   "ratio": "1916/821",
+   "src": "baabaa/img/poster-desk.jpg"
   },
   "card": "baabaa/img/card.jpg",
-  "cover": "baabaa/img/cover-wide.jpg",
-  "coverPos": "0% 50%",
+  "cover": "baabaa/img/poster-desk.jpg",
+  "coverPos": "50% 50%",
   "coverText": "right",
   "tldr": [],
   "line": "Toy + desktop pet",
@@ -2071,7 +2072,7 @@ const CASES=[
     "wide": true,
     "blocks": [
      {
-      "html": "<div class=\"bb bb-duo\">\n<figure><div class=\"m\"><img src=\"baabaa/img/render-desk.jpg\" alt=\"The display house beside a monitor, with Baa Baa peeking from the corner of the screen\" loading=\"lazy\"></div>\n<figcaption><span class=\"k\">On the desk · render</span><b>The interactive house</b><span>A collectible figure on a small stage under a striped awning. Made to sit beside your monitor, or hang in a corner of the wall. The stage recognises which character is standing on it, and the light under the awning shows how she is doing.</span></figcaption></figure>\n<figure><div class=\"m\"><video src=\"baabaa/vid/hero-desktop.mp4\" poster=\"baabaa/vid/hero-desktop.jpg\" muted loop playsinline autoplay preload=\"metadata\"></video></div>\n<figcaption><span class=\"k\">On the screen · app</span><b>The desktop pet</b><span>The same Baa Baa, living in a corner of your screen. She walks, floats by on balloons, naps and reacts when you play with her, without getting in the way of work.</span></figcaption></figure>\n</div>"
+      "html": "<div class=\"bb bb-duo\">\n<figure><div class=\"m\"><img src=\"baabaa/img/poster-duo.jpg\" alt=\"The display house on a desk beside a laptop, with Baa Baa floating on the screen\" loading=\"lazy\"></div>\n<figcaption><span class=\"k\">On the desk · render</span><b>The interactive house</b><span>A collectible figure on a small stage under a striped awning. Made to sit beside your monitor, or hang in a corner of the wall. The stage recognises which character is standing on it, and the light under the awning shows how she is doing.</span></figcaption></figure>\n<figure><div class=\"m\"><video src=\"baabaa/vid/hero-desktop.mp4\" poster=\"baabaa/vid/hero-desktop.jpg\" muted loop playsinline autoplay preload=\"metadata\"></video></div>\n<figcaption><span class=\"k\">On the screen · app</span><b>The desktop pet</b><span>The same Baa Baa, living in a corner of your screen. She walks, floats by on balloons, naps and reacts when you play with her, without getting in the way of work.</span></figcaption></figure>\n</div>"
      },
      {
       "html": "<div class=\"bb bb-three\">\n<div><span class=\"k\">One character</span><p>The figure and the pet are the same Baa Baa, designed together: same face, same outfits, same personality.</p></div>\n<div><span class=\"k\">One light</span><p>Her hunger, hygiene, mood and reminders on screen show up as colour and rhythm in the house. You can read her from across the room.</p></div>\n<div><span class=\"k\">One relationship</span><p>The figure gives the pet a body in your room. The pet gives the figure a daily life, a voice, and a reason to look over. A figure on a shelf is usually just looked at; this one is looked after.</p></div>\n</div>"
@@ -2366,8 +2367,8 @@ const CASES=[
      {
       "imgs": [
        {
-        "src": "baabaa/img/render-wall.jpg",
-        "label": "Render: hung in a corner of the wall"
+        "src": "baabaa/img/house-corner.jpg",
+        "label": "Hung in a corner of the wall"
        },
        {
         "src": "baabaa/img/proto-day.jpg",

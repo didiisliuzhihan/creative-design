@@ -21,13 +21,13 @@
   .stage .night { filter: brightness(.2) saturate(.55) contrast(1.05); }
   /* 屋檐灯：从角色头顶往下照。灯光层 = 原图去色 × 灯色，只在光锥里显示 */
   .stage .lit { opacity: var(--k, 1); }
-  .stage .lit img { filter: grayscale(.45) brightness(1.24) contrast(1.04); }
+  .stage .lit img { filter: grayscale(.8) brightness(1.2) contrast(1.04); }
   .stage .lit::after { content: ""; position: absolute; inset: 0; background: rgb(var(--led)); mix-blend-mode: multiply; }
-  .stage .cone { -webkit-mask: radial-gradient(ellipse 25% 34% at 50% 39%, #000 0 30%, rgba(0,0,0,.6) 66%, transparent 100%), linear-gradient(#0000 0 36.4%, #000 37.6%); -webkit-mask-composite: source-in; mask: radial-gradient(ellipse 25% 34% at 50% 39%, #000 0 30%, rgba(0,0,0,.6) 66%, transparent 100%) intersect, linear-gradient(#0000 0 36.4%, #000 37.6%); }
+  .stage .cone { -webkit-mask: radial-gradient(ellipse 25% 34% at 50% 39%, #000 0 30%, rgba(0,0,0,.6) 66%, transparent 100%), linear-gradient(#0000 0 32.4%, #000 33.6%); -webkit-mask-composite: source-in; mask: radial-gradient(ellipse 25% 34% at 50% 39%, #000 0 30%, rgba(0,0,0,.6) 66%, transparent 100%) intersect, linear-gradient(#0000 0 32.4%, #000 33.6%); }
   .stage .spill { opacity: calc(var(--k, 1) * .38); -webkit-mask: radial-gradient(ellipse 52% 40% at 50% 50%, #000 0 20%, transparent 100%); mask: radial-gradient(ellipse 52% 40% at 50% 50%, #000 0 20%, transparent 100%); }
   .stage .lamp { position: absolute; inset: 0; mix-blend-mode: screen; opacity: var(--k, 1); pointer-events: none;
-    background: radial-gradient(ellipse 13% 2.6% at 50% 37.4%, rgba(255,255,255,.75), rgba(var(--led),.55) 45%, rgba(var(--led),0) 100%),
-                radial-gradient(ellipse 22% 16% at 50% 42%, rgba(var(--led),.28), rgba(var(--led),0) 100%); }
+    background: radial-gradient(ellipse 13% 2.6% at 50% 33.1%, rgba(255,255,255,.75), rgba(var(--led),.55) 45%, rgba(var(--led),0) 100%),
+                radial-gradient(ellipse 22% 16% at 50% 38%, rgba(var(--led),.28), rgba(var(--led),0) 100%); }
   .stage .hud { position: absolute; left: 12px; right: 12px; top: 12px; display: flex; justify-content: space-between; gap: 8px; font: 500 11px/1 "Geist Mono", monospace; letter-spacing: .04em; }
   .chip { padding: 6px 9px; border-radius: 99px; background: rgba(8,10,14,.62); border: 1px solid var(--line); backdrop-filter: blur(6px); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
   .chip i { width: 7px; height: 7px; border-radius: 50%; background: #3a404a; }
