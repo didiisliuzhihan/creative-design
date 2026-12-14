@@ -529,6 +529,19 @@ figcaption{font-size:13.5px;color:var(--muted);margin-top:10px}
 .card3d[href="#demon-lord-baa-baa"] .cfoot{align-items:flex-start}
 .card3d[href="#demon-lord-baa-baa"] .cfoot span{white-space:normal;line-height:1.45}
 .card3d[href="#demon-lord-baa-baa"] .cfoot .dot{margin-top:3px}
+/* 封面：平板/窄窗改为上图下文，标题不压人偶 */
+@media (max-width:1180px){
+.case-cover.tr[data-case="demon-lord-baa-baa"]{--H:clamp(300px,52vw,560px);height:auto;min-height:0}
+.case-cover.tr[data-case="demon-lord-baa-baa"]>img{height:var(--H);bottom:auto;object-position:0% 50%}
+.case-cover.tr[data-case="demon-lord-baa-baa"]::before{background:linear-gradient(180deg,rgba(9,11,15,0) 0,rgba(9,11,15,0) calc(var(--H) - 170px),rgba(9,11,15,.75) calc(var(--H) - 50px),#0E1116 var(--H),#0E1116 100%)}
+.case-cover.tr[data-case="demon-lord-baa-baa"] .cc-in{position:relative;inset:auto;justify-content:flex-start;gap:0}
+.case-cover.tr[data-case="demon-lord-baa-baa"] .cc-text{margin:calc(var(--H) - 120px) 0 0!important;max-width:680px}
+.case-cover.tr[data-case="demon-lord-baa-baa"] .cc-text h1{font-size:clamp(32px,5vw,52px)}
+}
+@media (max-width:560px){
+.case-cover.tr[data-case="demon-lord-baa-baa"]{--H:86vw}
+.case-cover.tr[data-case="demon-lord-baa-baa"] .cc-text{margin-top:calc(var(--H) - 80px)!important}
+}
 /* ---------- end Baa Baa ---------- */
 </style>
 </head>
